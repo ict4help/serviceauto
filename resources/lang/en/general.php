@@ -120,7 +120,9 @@ return [
     'Expenses_This_Month' => 'Expenses This Month',
     'Hours_This_Month' => 'Labour Hours This Month',
     'Expenses' => 'Expenses',
+    'Incomes' => 'Incomes',
     'Expenses_Last_Six_Months' => 'Expenses last 6 Months',
+    'Incomes_Last_Six_Months' => 'Incomes last 6 Months',
     'Labour_Last_Six_Months' => 'Labour Hours last 6 Months',
 
     //Menu

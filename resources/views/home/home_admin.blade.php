@@ -58,10 +58,10 @@
                 <!-- <div class="col-sm-12 col-md-6"> -->
                     <div class="card shadow-lg rounded-3">
                         <div class="card-header bg-dark text-white">
-                            {{ __('general.Expenses_Last_Six_Months') }}
+                            {{ __('general.Incomes_Last_Six_Months') }}
                         </div>
                         <div class="card-body">
-                            <canvas id="expensesChart" style="height: 400px;"></canvas>
+                            <canvas id="incomesChart" style="height: 400px;"></canvas>
                         </div>
                     </div>
                 <!-- </div> -->
@@ -221,6 +221,6 @@
 @endsection
 
 @section('javascripts')
-    @include('invoice.expenses_home_chart')
+    @include('invoice.incomes_home_chart')
     @include('service.labour_home_chart')
 @endsection

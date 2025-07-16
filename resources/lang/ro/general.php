@@ -121,7 +121,9 @@ return [
     'Expenses_This_Month' => 'Cheltuieli luna aceasta',
     'Hours_This_Month' => 'Ore lucrate luna aceasta',
     'Expenses' => 'Cheltuieli',
+    'Incomes' => 'Venituri',
     'Expenses_Last_Six_Months' => 'Cheluieli in ultimele 6 luni',
+    'Incomes_Last_Six_Months' => 'Venituri in ultimele 6 luni',
     'Labour_Last_Six_Months' => 'Ore lucrate in ultimele 6 luni',
 
     //Menu

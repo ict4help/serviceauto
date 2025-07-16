@@ -11,7 +11,7 @@ use App\Models\Appointment;
         data: {
             labels: @json($labourlastsixmonths->pluck('month')),
             datasets: [{
-                label: '{{ __("general.Expenses") }}',
+                label: '{{ __("general.Labour_Hours") }}',
                 data: @json($labourlastsixmonths->pluck('labourhours')),
                 backgroundColor: 'rgba(254, 162, 235, 0.6)',
                 borderColor: 'rgba(54, 162, 235, 1)',

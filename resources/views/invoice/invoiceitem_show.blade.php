@@ -1,0 +1,43 @@
+<table id="invoiceInvoiceItem" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>{{ __('general.ID') }}</th>
+            <th>{{ __('general.Item') }}</th>
+            <th>{{ __('general.Code') }}</th>
+            <th>{{ __('general.Tax') }} %</th>
+            <th>{{ __('general.Price') }}</th>
+            <th>{{ __('general.QTY') }}</th>
+            <th>{{ __('general.Discount') }}</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (count($invoiceitems) > 0)
+        @foreach ($invoiceitems as $invoiceitem)
+            <tr>
+                <th>
+                    {{ $invoiceitem->id }}
+                </th>
+                <th>
+                    <input type="text" name="item_id" value="{!! $invoiceitem->invoiceItemID['name'] ?? ''!!}" id="itemId" class="form-control item_id" aria-label="itemId" disabled>
+                </th>
+                <th>
+                    <input type="text" name="item_code" value="{{$invoiceitem->item_code}}" id="itemCode" class="form-control item_code" aria-label="itemCode" disabled>
+                </th>
+                <th>
+                    <input type="text" name="tax_id" value="{{$invoiceitem->tax_id}}" id="taxId" class="form-control tax_id" aria-label="taxId" disabled>
+                </th>
+                <th>
+                    <input type="text" name="price" value="{{$invoiceitem->price}}" id="priceItem" class="form-control price" aria-label="priceItem" disabled>
+                </th>
+                <th>
+                    <input type="text" name="qty" value="{{$invoiceitem->qty}}" id="qtyItem" class="form-control qty" aria-label="qtyItem" disabled>
+                </th>
+                <th>
+                    <input type="text" name="discount" value="{{$invoiceitem->discount}}" id="discountItem" class="form-control discount" aria-label="discountItem" disabled>
+                </th>
+            </tr>
+        @endforeach
+    @else
+    @endif
+    </tbody>
+</table>

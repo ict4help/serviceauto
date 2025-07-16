@@ -1,0 +1,1 @@
+<img height="90" width="90" src="{{route('appLogo', 'logo.png')}}" class="rounded-pill" alt="">

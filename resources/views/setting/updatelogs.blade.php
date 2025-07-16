@@ -1,0 +1,20 @@
+<div id="setting-updates" class="settings-panel">
+    <div class="card">
+        <div class="card-header">{{ __('general.Updates') }} | {{ __('general.Logs') }}</div>
+        <div class="card-body">
+            <form action="{{ route('update.import') }}" method="POST" enctype="multipart/form-data" class="mt-2">
+                @csrf
+                <div class="mb-3">
+                    <label for="update_file" class="form-label">{{ __('general.Upload_ZIP') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Update_Information') }}"></i></span>
+                    <div class="input-group">
+                        <input type="file" name="update_file" id="update_file" class="form-control" accept=".zip" required>
+                        <button type="submit" class="btn btn-outline-success" onclick="return confirm('{{__('general.Upload_Confirm')}}');">⬆️ {{ __('general.Import') }}</button>
+                    </div>
+                </div>                
+            </form>
+            @foreach($logs as $log)
+                <div>{{ $log }}</div>
+            @endforeach
+        </div>
+    </div>
+</div>

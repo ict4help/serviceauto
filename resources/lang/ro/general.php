@@ -364,6 +364,7 @@ return [
     'Run_Cron_Job_Update_Clear' => 'Stergerea Inregistrarii Actualizarilor',
     'App_Version' => 'Versiune Aplicatie',
     'Cleanup_Confirm' => "Sigur vrei să rulezi curatarea inregistrarilor si backup-urile?",
+    'Run_Update_Logs_Cleanup' => "Ruleaza toate Cron Job",
 
     //Email Logs
     'Email_Logs' => 'Email vizualizare',

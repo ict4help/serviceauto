@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('cronjobartisancommand', 3);
             $table->string('classcontainer', 45);
             $table->string('registerstatus', 3);
+            $table->string('appversion', 45);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -49,6 +50,7 @@ return new class extends Migration
                 'cronjobartisancommand' => 'NO',
                 'classcontainer' => 'container-fluid',
                 'registerstatus' => 'NO',
+                'appversion' => '2.1.0',
                 'created_by' => '1',
                 'updated_by' => '1',
                 ],

@@ -4,7 +4,7 @@
             <form action="{{ route('update.cleanup') }}" method="POST" style="display: inline;" class="no-change-detection" onsubmit="return confirm('Are you sure you want to run cleanup?');">
                 @csrf
                 <button type="submit" class="btn btn-sm btn-danger float-end">
-                    🧹 Run Update Cleanup
+                    🧹 {{ __('general.Run_Update_Logs_Cleanup') }}
                 </button>
             </form>
         </div>

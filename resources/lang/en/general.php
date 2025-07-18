@@ -331,6 +331,7 @@ return [
     'Run_Cron_Job_Update_Clear' => 'Update Clear',
     'App_Version' => 'App Version111',
     'Cleanup_Confirm' => "Are you sure you want to run cleanup?",
+    'Run_Update_Logs_Cleanup' => "Run all Cron Jobs",
 
     //Vendor
     'Vendor' => 'Vendor',

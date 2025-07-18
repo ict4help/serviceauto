@@ -110,6 +110,9 @@ return [
     'Basic' => "Utilizatori fara Rol",
     'Back' => 'Inapoi',
 
+    //Login
+    'Register_Status_Info' => 'Functia de inregistrare nu este disponibila. Va rugam sa va AUTENTIFICAȚI ca Admin si sa activati vizibilitatea si functionalitatea butonului in Setari!',
+
     //Register
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',
     'Only_Letters_Allowed' => 'Numai caractere',
@@ -125,6 +128,7 @@ return [
     'Expenses_Last_Six_Months' => 'Cheluieli in ultimele 6 luni',
     'Incomes_Last_Six_Months' => 'Venituri in ultimele 6 luni',
     'Labour_Last_Six_Months' => 'Ore lucrate in ultimele 6 luni',
+    'Services_Last_Six_Months' => 'Servicii in ultimele 6 luni',
 
     //Menu
     'Clients' => "Clienti",

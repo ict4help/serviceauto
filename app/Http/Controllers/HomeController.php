@@ -88,6 +88,24 @@ class HomeController extends Controller
                 ];
             });
 
+            // 1. Get real service counts from DB for last 6 months
+            $serviceCountsRaw = Service::join('invoices', 'invoices.service_id', '=', 'services.id')
+                ->selectRaw("DATE_FORMAT(invoices.invoicedate, '%Y-%m') as month, COUNT(services.id) as service_count")
+                ->whereBetween('invoices.invoicedate', [$months->first() . '-01', $months->last() . '-31'])
+                ->where('services.status', 'Inactive')
+                ->groupBy('month')
+                ->orderBy('month')
+                ->get()
+                ->pluck('service_count', 'month');
+
+            // 2. Fill in missing months with 0
+            $serviceCounts = $months->map(function ($month) use ($serviceCountsRaw) {
+                return [
+                    'month' => $month,
+                    'service_count' => (int) ($serviceCountsRaw[$month] ?? 0),
+                ];
+            });
+
             //dd($incomeslastsixmonths);
 
             $appointments = Appointment::where('appointment_date', date('Y-m-d'))->where('status', 'Active')->count();
@@ -103,7 +121,7 @@ class HomeController extends Controller
             $hoursall = Service::whereYear('created_at', date('Y'))->whereMonth('created_at', date('m'))->sum('labour_hours');
             $hoursmechanic = Service::whereHas('appointmentID', function ($query) {$query->whereYear('appointment_date', date('Y'))->whereMonth('appointment_date', date('m'));})->sum('labour_hours');
 
-            return view('home', compact('users', 'clients', 'incomeslastsixmonths', 'labourlastsixmonths', 'vehicles', 'appointments', 'services', 'invoices', 'mechanics', 'vendors', 'items', 'itemlocations', 'incomes', 'expenses', 'hoursall', 'hoursmechanic'));
+            return view('home', compact('users', 'clients', 'incomeslastsixmonths', 'labourlastsixmonths', 'serviceCounts', 'vehicles', 'appointments', 'services', 'invoices', 'mechanics', 'vendors', 'items', 'itemlocations', 'incomes', 'expenses', 'hoursall', 'hoursmechanic'));
 
         }elseif (Auth::user()->isMechanic()) {
             $appointments = Appointment::where('appointment_date', date('Y-m-d'))->where('status', 'Active')->with('mechanicName')->whereHas('mechanicName', function ($query) {$query->where('id', Auth::id());})->count();

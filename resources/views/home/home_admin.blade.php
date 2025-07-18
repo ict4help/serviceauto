@@ -83,6 +83,23 @@
                 <!-- </div> -->
             <!-- </div> -->
         </div>
+
+        <div class="col-sm-12 col-md-12 mb-4">
+            <!-- Section for Interactive Charts -->
+            <!-- <div class="row justify-content-center mb-4"> -->
+                <!-- <div class="col-sm-12 col-md-6"> -->
+                    <div class="card shadow-lg rounded-3">
+                        <div class="card-header bg-dark text-white">
+                            {{ __('general.Services_Last_Six_Months') }}
+                        </div>
+                        <div class="card-body">
+                            <canvas id="serviceChart" style="height: 400px;"></canvas>
+                        </div>
+                    </div>
+                <!-- </div> -->
+            <!-- </div> -->
+        </div>
+
         <div class="col-md-4 mb-4">
             <a href="{{route('appointment.calendar')}}">
                 <div class="card shadow-lg" style="height: 17rem;">
@@ -223,4 +240,5 @@
 @section('javascripts')
     @include('invoice.incomes_home_chart')
     @include('service.labour_home_chart')
+    @include('service.service_home_chart')
 @endsection

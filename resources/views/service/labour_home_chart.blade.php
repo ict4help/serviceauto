@@ -6,7 +6,7 @@ use App\Models\Appointment;
 <script>
     var ctxLabour = document.getElementById('labourChart').getContext('2d');
 
-    var expensesChart = new Chart(ctxLabour, {
+    var labourChart = new Chart(ctxLabour, {
         type: 'line',
         data: {
             labels: @json($labourlastsixmonths->pluck('month')),

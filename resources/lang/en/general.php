@@ -109,6 +109,9 @@ return [
     'Basic' => "No Role Users",
     'Back' => 'Back',
 
+    //Login
+    'Register_Status_Info' => 'The Register feature is not available. Please LOGIN as Admin and allow the button visibility and functionality in Settings!',
+
     //Register
     'One_Lower_Word_Only' => 'One lowercase word only',
     'Only_Letters_Allowed' => 'Only letters allowed',
@@ -124,6 +127,7 @@ return [
     'Expenses_Last_Six_Months' => 'Expenses last 6 Months',
     'Incomes_Last_Six_Months' => 'Incomes last 6 Months',
     'Labour_Last_Six_Months' => 'Labour Hours last 6 Months',
+    'Services_Last_Six_Months' => 'Services last 6 Months',
 
     //Menu
     'Appointments' => "Appointments",

@@ -43,7 +43,7 @@
         </div>
         <div class="col-md-6 mb-4">
                 <div class="card shadow-lg">
-                    <div class="card-header bg-warning text-white">
+                    <div class="card-header bg-warning text-black">
                         <div>{{ __('general.Hours_This_Month') }} <span class="float-end">{{ $hoursall }}</span></div>
                     </div>
                     <div class="card-body">                        

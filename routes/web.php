@@ -64,6 +64,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/license/check', [App\Http\Controllers\SettingsController::class, 'licenseCheck'])->name('license.check');
     Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
     Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
+    Route::post('/run-update-cleanup', [\App\Http\Controllers\SettingsController::class, 'runCleanup'])->name('update.cleanup');
 
     //User
     Route::resource('user', App\Http\Controllers\UsersController::class);

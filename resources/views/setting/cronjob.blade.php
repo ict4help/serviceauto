@@ -1,6 +1,13 @@
 <div id="site-cronjob" class="settings-panel">
     <div class="card">
-        <div class="card-header">{{ __('general.CronJob') }} | {{ __('general.Setting') }}</div>
+        <div class="card-header">{{ __('general.CronJob') }} | {{ __('general.Setting') }}
+            <form action="{{ route('update.cleanup') }}" method="POST" style="display: inline;" class="no-change-detection" onsubmit="return confirm('Are you sure you want to run cleanup?');">
+                @csrf
+                <button type="submit" class="btn btn-sm btn-danger float-end">
+                    🧹 Run Update Cleanup
+                </button>
+            </form>
+        </div>
         <div class="card-body">
             <form method="POST" action="{{ route('setting.update', $setting->id) }}">
                 @csrf

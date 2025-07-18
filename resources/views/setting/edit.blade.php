@@ -78,6 +78,7 @@
 </script>
 
 <!-- Save only the changed data from sitebar -->
+<!-- Add a class on any other buttons ... to avoid been detected as no changed (class="no-change-detection") -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('form:not(.no-change-detection)').forEach(form => { //We use no-change-detection class because the Java detect when something change in Setting and when the language is changed give error "no change detected", so this avoid checking the language change
@@ -113,7 +114,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
-
 </script>
 
 <!-- Check the License -->
@@ -161,30 +161,6 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(() => {
                 document.getElementById('license-result').innerHTML =
                     `<span class="text-danger">{!! __('messages.license_error') !!}</span>`;
-            });
-    });
-</script>
-
-<!-- <script>
-    document.getElementById('check-license-btn').addEventListener('click', function () {
-        fetch("{{ route('license.check') }}")
-            .then(res => res.json().then(data => ({ status: res.status, body: data })))
-            .then(({ status, body }) => {
-                const el = document.getElementById('license-result');
-                if (status === 200 && body.status === 'Active') {
-                    // el.innerHTML = `<span class="text-success">✅ License is <strong>Active</strong> ${body.license_key ? `(${body.license_key})` : ''}</span>`;
-                    el.innerHTML = `<span class="text-success">{!! __('messages.license_active') !!} ${body.license_key ? `(${body.license_key})` : ''}</span>`;
-                } else if (status === 200 && body.status === 'Inactive') {
-                    el.innerHTML = `<span class="text-danger">{!! __('messages.license_inactive') !!}</span>`;
-                } else if (status === 404 && body.status === 'Inactive') {
-                    el.innerHTML = `<span class="text-success">${body.message ?? 'Unknown error.'}</span>`;
-                }  else {
-                    // el.innerHTML = `<span class="text-danger">❌ License is <strong>${body.status}</strong>: ${body.message ?? 'Unknown error.'}</span>`;
-                    el.innerHTML = `<span class="text-danger">${body.message ?? 'Unknown error.'}</span>`;
-                }
-            })
-            .catch(() => {
-                document.getElementById('license-result').innerHTML = `<span class="text-danger">⚠️ Error checking license. Try again.</span>`;
             });
     });
 </script>

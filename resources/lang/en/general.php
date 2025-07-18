@@ -328,7 +328,9 @@ return [
     'Logs' => "Logs",
     'Registration_Information' => "Show the Registration button",
     'Update_Information' => "Every Update leave a log in the System and can be seen here. Use the Cron Job to Clear the Updates Automatically every a period of time",
-    'Run_Cron_Job_Update_Clear' => 'Update Clear',   
+    'Run_Cron_Job_Update_Clear' => 'Update Clear',
+    'App_Version' => 'App Version111',
+    'Cleanup_Confirm' => "Are you sure you want to run cleanup?",
 
     //Vendor
     'Vendor' => 'Vendor',

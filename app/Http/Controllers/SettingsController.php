@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use App\Helpers\AppVersionHelper;
 use ZipArchive;
 use App\Helpers\LicenseHelper;
@@ -98,11 +99,11 @@ class SettingsController extends Controller
             return back()->withErrors(['license' => '❌ License is not valid or inactive.']);
         }
 
-        $request->validate([
+        Request::validate([
             'update_file' => 'required|file|mimes:zip|max:51200',
         ]);
 
-        $zipFile = $request->file('update_file');
+        $zipFile = Request::file('update_file');
         $zipPath = storage_path('app/updates/update.zip');
         $extractPath = storage_path('app/updates/temp');
         $backupPath = storage_path('app/updates/backup_' . date('Ymd_His') . '.zip');
@@ -112,7 +113,7 @@ class SettingsController extends Controller
             $this->backupApp($backupPath);
             $this->logUpdate("Backup created at $backupPath");
 
-            $currentVersion = UpdateHelper::getAppVersion();
+            $currentVersion = AppVersionHelper::getAppVersion();
 
             // Store update zip
             $zipFile->move(storage_path('app/updates'), 'update.zip');
@@ -208,7 +209,13 @@ class SettingsController extends Controller
         }
 
         $foldersToBackup = [
-            base_path('serviceauto'),
+            // base_path(), // Backup the root folder
+            base_path('app\Models'), // Backup the Models folder
+            // base_path('app'), // Backup the app folder
+            // base_path('routes'), // Backup the routes folder
+            // base_path('resources'), // Backup the resources folder
+            // base_path('public'), // optional
+            // base_path('database'), // optional
             // add other folders if needed
         ];
 
@@ -275,6 +282,23 @@ class SettingsController extends Controller
         return view('settings.update-logs', compact('logs'));
     }
 
+    public function runCleanup(Request $request)
+    {
+        Artisan::call('run:updatecleanup');
+        Artisan::call('cache:clear');
+        Artisan::call('cache:forget available_locales');
+        Artisan::call('config:clear');
+        Artisan::call('view:clear');
+        system('composer dump-autoload');
+        exec('composer dump-autoload');
+        passthru('composer dump-autoload');
+        shell_exec('php artisan dump-autoload');
+        shell_exec('composer dump-autoload');
+        Artisan::call('route:clear');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -305,6 +329,7 @@ class SettingsController extends Controller
         $vendors = User::where('status', 'Active')->role('Vendor')->orderBy('name', 'desc')->get();
         $vendorscount = User::where('status', 'Active')->role('Vendor')->orderBy('name', 'desc')->COUNT();
         $timezones = Timezone::all();
+        $appversion = Setting::value('appversion');
 
         $logFile = storage_path('logs/update.log');
 
@@ -319,7 +344,7 @@ class SettingsController extends Controller
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
 
-        return view('setting.edit', compact('setting', 'users', 'userscount', 'vehicles', 'vehiclescount', 'companies', 'companiescount', 'itemscount', 'vendors', 'vendorscount', 'timezones', 'logs', 'iconview', 'iconedit', 'icondelete'));
+        return view('setting.edit', compact('setting', 'users', 'userscount', 'vehicles', 'vehiclescount', 'companies', 'companiescount', 'itemscount', 'vendors', 'vendorscount', 'timezones', 'logs', 'appversion', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

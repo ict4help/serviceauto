@@ -362,6 +362,8 @@ return [
     'Registration_Information' => "Arata butonul de Inregistrare in Aplicatie",
     'Update_Information' => "Fiecare actualizare lasa o inregistrare in sistem si poate fi vazuta aici. Foloseste Cron Job pentru a sterge automat actualizarile la o perioada de timp.",
     'Run_Cron_Job_Update_Clear' => 'Stergerea Inregistrarii Actualizarilor',
+    'App_Version' => 'Versiune Aplicatie',
+    'Cleanup_Confirm' => "Sigur vrei să rulezi curatarea inregistrarilor si backup-urile?",
 
     //Email Logs
     'Email_Logs' => 'Email vizualizare',

@@ -1,6 +1,6 @@
 <div id="setting-updates" class="settings-panel">
     <div class="card">
-        <div class="card-header">{{ __('general.Updates') }} | {{ __('general.Logs') }}</div>
+        <div class="card-header">{{ __('general.Updates') }} | {{ __('general.Logs') }}<label class="form-label float-end">{{ __('general.App_Version') }}: {{ $appversion }}</label></div>
         <div class="card-body">
             <form action="{{ route('update.import') }}" method="POST" enctype="multipart/form-data" class="mt-2">
                 @csrf

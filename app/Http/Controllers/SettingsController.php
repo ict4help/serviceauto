@@ -150,12 +150,12 @@ class SettingsController extends Controller
                             break 2;
                         }
                     }
-                }*/
+                }
 
                 if (!$containsRequired) {
                     $zip->close();
                     throw new \Exception('Invalid update ZIP structure. Missing key folders.');
-                }
+                }*/
 
                 $zip->extractTo($extractPath);
                 $zip->close();

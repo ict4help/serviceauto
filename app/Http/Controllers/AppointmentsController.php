@@ -186,6 +186,21 @@ class AppointmentsController extends Controller
         return redirect()->route('appointment.calendar')->with('success', __('general.Record_Saved'));
     }
 
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+        $appointment = Appointment::findOrFail($id);
+        $companies = Company::where('status', 'Active')->orderBy('name', 'desc')->get();
+        $clients = User::role('Client')->active()->orderBy('name', 'desc')->get();
+        $vehicles = Vehicle::where('client_id', $appointment->client_id)->get(); // Load related client vehicles
+        $mechanics = User::role('Mechanic')->active()->orderBy('name', 'desc')->get();
+
+        return view('appointment.show', compact('appointment', 'companies', 'clients', 'vehicles', 'mechanics'));
+    }
+
     public function edit($id)
     {
         $appointment = Appointment::findOrFail($id);

@@ -66,7 +66,7 @@ class UsersController extends Controller
         ]);
 
         $user = User::create([
-            'role_id' => 'User',
+            'role_id' => Request::get('role_id'),
             'name' => Request::get('name'),
             'username' => Request::get('username'),
             'email' => Request::get('email'),

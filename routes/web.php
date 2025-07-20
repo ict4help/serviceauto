@@ -65,6 +65,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
     Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
     Route::post('/run-update-cleanup', [\App\Http\Controllers\SettingsController::class, 'runCleanup'])->name('update.cleanup');
+    Route::get('/update/download', [\App\Http\Controllers\SettingsController::class, 'downloadZip'])->name('update.download');
 
     //User
     Route::resource('user', App\Http\Controllers\UsersController::class);
@@ -75,6 +76,7 @@ Route::middleware(['auth'])->group(function () {
     
     // Appointments
     // Route::resource('appointment', App\Http\Controllers\AppointmentsController::class);
+    Route::get('/appointment/show/{id}', [App\Http\Controllers\AppointmentsController::class, 'show'])->name('appointment.show');
     Route::get('/appointment/calendar', [App\Http\Controllers\AppointmentsController::class, 'index'])->name('appointment.calendar');
     Route::get('/appointment/create/{date}', [App\Http\Controllers\AppointmentsController::class, 'create'])->name('appointment.create')->middleware('check.admin.office');
     Route::get('/appointment/new', [App\Http\Controllers\AppointmentsController::class, 'new'])->name('appointment.new')->middleware('check.admin.office');

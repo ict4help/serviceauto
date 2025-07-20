@@ -5,11 +5,12 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use App\Helpers\AppVersionHelper;
-use ZipArchive;
 use App\Helpers\LicenseHelper;
+use ZipArchive;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -299,6 +300,38 @@ class SettingsController extends Controller
         return back()->with('success', '✅ Cleanup completed successfully.');
     }
 
+    public function downloadZip()
+    {
+        $version = \App\Helpers\AppVersionHelper::getRemoteVersion();
+        // dd($version);
+
+        if (!$version) {
+            abort(500, 'Could not determine remote version.');
+        }
+
+        $licenseServerPath = Setting::orderBy('id', 'desc')->value('licenseserverpath');
+        $licenseServerPath = rtrim($licenseServerPath, '/');
+
+        // This should point to the ZIP file, e.g., /updates/update_v1.2.3.zip
+        $zipUrl = $licenseServerPath . "/releases/update_{$version['latest_version']}.zip";
+
+        try {
+            $response = Http::timeout(15)->get($zipUrl);
+
+            if (!$response->successful()) {
+                abort(404, 'Update ZIP not found.');
+            }
+
+            $filename = "update_{$version['latest_version']}.zip";
+
+            return response($response->body(), 200)
+                ->header('Content-Type', 'application/zip')
+                ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        } catch (\Exception $e) {
+            abort(404, 'Failed to fetch update file.');
+        }
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -353,7 +386,7 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request::only(['timezone', 'sitename', 'sitepath', 'show_site_logo', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_link', 'license', 'calendartimegrid', 'cronjobartisancommand', 'classcontainer', 'registerstatus']);
+        $data = $request::only(['timezone', 'sitename', 'sitepath', 'show_site_logo', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_link', 'license', 'licenseserverpath', 'calendartimegrid', 'cronjobartisancommand', 'classcontainer', 'registerstatus']);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {

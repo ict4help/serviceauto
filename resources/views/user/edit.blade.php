@@ -96,37 +96,37 @@
 
                     <div class="col-sm-9 mb-4">
                         <label class="form-label mb-1" for="addressName">{{ __('general.Address') }}</label>
-                        <input type="text" name="address" value="{{ $user->address }}" id="addressName" class="form-control" aria-label="addressName" required>
+                        <input type="text" name="address" value="{{ $user->address }}" id="addressName" class="form-control" aria-label="addressName">
                     </div>
                     
                     <div class="col-sm-6 mb-4">
                         <label class="form-label mb-1" for="webSite">{{ __('general.Website') }}</label>
-                        <input type="text" name="website" value="{{ $user->website }}" id="webSite" class="form-control" aria-label="webSite" required>
+                        <input type="text" name="website" value="{{ $user->website }}" id="webSite" class="form-control" aria-label="webSite">
                     </div>
 
                     <div class="col-sm-6 mb-4">
                         <label class="form-label mb-1" for="vatNr">{{ __('general.VAT_Number') }}</label>
-                        <input type="text" name="vatnr" value="{{ $user->vatnr }}" id="vatNr" class="form-control" aria-label="vatNr" required>
+                        <input type="text" name="vatnr" value="{{ $user->vatnr }}" id="vatNr" class="form-control" aria-label="vatNr">
                     </div>
 
                     <div class="col-sm-6 mb-4">
                         <label class="form-label mb-1" for="cuiNr">{{ __('general.CUI_CIF') }}</label>
-                        <input type="text" name="cuinr" value="{{ $user->cuinr }}" id="cuiNr" class="form-control" aria-label="cuiNr" required>
+                        <input type="text" name="cuinr" value="{{ $user->cuinr }}" id="cuiNr" class="form-control" aria-label="cuiNr">
                     </div>
 
                     <div class="col-sm-6 mb-4">
                         <label class="form-label mb-1" for="norcNr">{{ __('general.NORC_Number') }}</label>
-                        <input type="text" name="norcnr" value="{{ $user->norcnr }}" id="norcNr" class="form-control" aria-label="norcNr" required>
+                        <input type="text" name="norcnr" value="{{ $user->norcnr }}" id="norcNr" class="form-control" aria-label="norcNr">
                     </div>
 
                     <div class="col-sm-6 mb-4">
                         <label class="form-label mb-1" for="bankName">{{ __('general.Bank_Name') }}</label>
-                        <input type="text" name="bank_name" value="{{ $user->bank_name }}" id="bankName" class="form-control" aria-label="bankName" required>
+                        <input type="text" name="bank_name" value="{{ $user->bank_name }}" id="bankName" class="form-control" aria-label="bankName">
                     </div>
 
                     <div class="col-sm-6 mb-4">
                         <label class="form-label mb-1" for="bankAccount">{{ __('general.Bank_Account') }}</label>
-                        <input type="text" name="bank_account" value="{{ $user->bank_account }}" id="bankAccount" class="form-control" aria-label="bankAccount" required>
+                        <input type="text" name="bank_account" value="{{ $user->bank_account }}" id="bankAccount" class="form-control" aria-label="bankAccount">
                     </div>
                 </div>
             </div>

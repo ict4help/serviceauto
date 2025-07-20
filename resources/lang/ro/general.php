@@ -48,6 +48,7 @@ return [
     'Click_Here_To_Request_Another' => "faceti clic aici pentru a solicita altul",
     'Home_Welcome_Logged_User' => 'Bine ati venit pe site!',
     'Home_Logged_User' => 'Esti autentificat ca utilizator! Un administrator iti va schimba rolul cat mai curand posibil, dupa aceea poti urmari rezervarile!',
+    'Readme' => 'Citeste',
 
     //General
     'Admin' => 'Admin',
@@ -352,6 +353,8 @@ return [
     'Template_Page_Width' => 'Latimea sablonului',
     'container' => 'Ingusta',
     'container-fluid' => 'Lata',
+    'New_Update_Available' => 'Exista o versiune noua de actualizare',
+    'Download_Update_ZIP' => 'Descarca fisierul ZIP de actualizare',
     'Upload_ZIP' => 'Incarca fisierul ZIP',
     'Import' => 'Incarca',
     'Check_License' => 'Verifica Licenta',
@@ -365,6 +368,7 @@ return [
     'App_Version' => 'Versiune Aplicatie',
     'Cleanup_Confirm' => "Sigur vrei să rulezi curatarea inregistrarilor si backup-urile?",
     'Run_Update_Logs_Cleanup' => "Ruleaza toate Cron Job",
+    'Server_Path' => 'Adresa Serverului de Licenta',
 
     //Email Logs
     'Email_Logs' => 'Email vizualizare',

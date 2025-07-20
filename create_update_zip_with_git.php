@@ -15,7 +15,8 @@ if (empty($modifiedFiles)) {
 }
 
 // Output ZIP file path
-$outputZip = __DIR__ . '/update_' . str_replace('.', '_', $version) . '.zip';
+// $outputZip = __DIR__ . '/update_' . str_replace('.', '_', $version) . '.zip';
+$outputZip = __DIR__ . '/update_' . $version . '.zip';
 
 // Create ZIP archive
 $zip = new ZipArchive();

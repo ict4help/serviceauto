@@ -28,9 +28,10 @@ class LicenseHelper
         $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid SLASH after path
         $apiUrl = $licenseServerPath . '/api/verify-license';
 
-        // \Log::debug('License check URL: ' . $apiUrl);
+        \Log::debug('License check URL: ' . $apiUrl);
 
         if (!$licenseKey) {
+            \Log::debug('No license found.');
             return [
                 'valid' => false,
                 'status' => 'Inactive',
@@ -39,6 +40,7 @@ class LicenseHelper
         }
 
         if (!$licenseServerPath) {
+            \Log::debug('License server URL not configured.');
             return [
                 'valid' => false,
                 'status' => 'Inactive',
@@ -58,6 +60,7 @@ class LicenseHelper
 
             if (!$response->ok()) {
                 // \Log::error("License check failed: HTTP " . $response->status() . ' - ' . $response->body());
+                \Log::debug('License server error.');
                 return [
                     'valid' => false,
                     'status' => 'Inactive',
@@ -74,7 +77,7 @@ class LicenseHelper
                 'end_date' => $response->json('end_date') ?? null,
             ];
         } catch (\Exception $e) {
-            // \Log::error('License check connection failed: ' . $e->getMessage());
+            \Log::error('License check connection failed: ' . $e->getMessage());
             return [
                 'valid' => false,
                 'status' => 'Inactive',

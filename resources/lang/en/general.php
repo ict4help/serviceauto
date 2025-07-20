@@ -48,6 +48,7 @@ return [
     'Click_Here_To_Request_Another' => "click here to request another",
     'Home_Welcome_Logged_User' => 'Welcome to our website!',
     'Home_Logged_User' => 'You are logged as User! An Admin will change your Role asap, then you can follow your appointments!',
+    'Readme' => 'Readme',
 
     //General
     'Admin' => 'Admin',
@@ -319,6 +320,8 @@ return [
     'Template_Page_Width' => 'Template Width',
     'container' => 'Narrow',
     'container-fluid' => 'Wide',
+    'New_Update_Available' => 'New Update Available',
+    'Download_Update_ZIP' => 'Download Update ZIP',
     'Upload_ZIP' => 'Upload ZIP file',
     'Import' => 'Import',
     'Check_License' => 'Check License',
@@ -329,9 +332,10 @@ return [
     'Registration_Information' => "Show the Registration button",
     'Update_Information' => "Every Update leave a log in the System and can be seen here. Use the Cron Job to Clear the Updates Automatically every a period of time",
     'Run_Cron_Job_Update_Clear' => 'Update Clear',
-    'App_Version' => 'App Version111',
+    'App_Version' => 'App Version',
     'Cleanup_Confirm' => "Are you sure you want to run cleanup?",
     'Run_Update_Logs_Cleanup' => "Run all Cron Jobs",
+    'Server_Path' => 'Server License Path',
 
     //Vendor
     'Vendor' => 'Vendor',

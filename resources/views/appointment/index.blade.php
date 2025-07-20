@@ -30,6 +30,7 @@
                 <td>{!! $appointment->createdName['name'] ?? ''!!}</td>
                 <td>{!! $appointment->updatedName['name'] ?? ''!!}</td>
                 <td>
+                    <a href="{{ route('appointment.show',[$appointment->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
                     <form method="POST" action="{{ route('appointment.destroy',[$appointment->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                     @csrf
                     @method ('DELETE')

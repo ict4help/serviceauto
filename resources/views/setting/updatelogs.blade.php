@@ -4,18 +4,22 @@
             <label class="form-label float-end">
                 {{ __('general.App_Version') }}: {{ $appversion }}
             </label><hr>
-            @if (\App\Helpers\AppVersionHelper::getAppVersion())
-                @php $newVersion = \App\Helpers\AppVersionHelper::getRemoteVersion(); @endphp
+            @php
+                $currentVersion = \App\Helpers\AppVersionHelper::getAppVersion();
+                $updateCheck  = \App\Helpers\AppVersionHelper::getRemoteVersion();
+            @endphp
+
+            @if ($updateCheck['latest_version'] > $updateCheck['client_version'])
                 <div class="alert alert-info text-center">
-                    <strong>New Update Available (v{{ $newVersion }})</strong><br>
+                    <strong>{{ __('general.New_Update_Available') }} (v{{ $updateCheck['latest_version'] }})</strong><br>
                     <a href="{{ route('update.download') }}" class="btn btn-primary mt-2">
-                        Download Update ZIP
+                        {{ __('general.Download_Update_ZIP') }}
                     </a>
                 </div>
-            @endif            
+            @endif           
         </div>
         <div class="card-body">
-            <form action="{{ route('update.import') }}" method="POST" enctype="multipart/form-data" class="mt-2">
+            <form action="{{ route('update.import') }}" method="POST" enctype="multipart/form-data" class="mt-2 no-change-detection">
                 @csrf
                 <div class="mb-3">
                     <label for="update_file" class="form-label">{{ __('general.Upload_ZIP') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Update_Information') }}"></i></span>

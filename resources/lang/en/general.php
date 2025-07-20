@@ -320,8 +320,6 @@ return [
     'Template_Page_Width' => 'Template Width',
     'container' => 'Narrow',
     'container-fluid' => 'Wide',
-    'New_Update_Available' => 'New Update Available',
-    'Download_Update_ZIP' => 'Download Update ZIP',
     'Upload_ZIP' => 'Upload ZIP file',
     'Import' => 'Import',
     'Check_License' => 'Check License',

@@ -47,6 +47,9 @@
                     <li><strong>UsersAction</strong> – Overview of user activity.</li>
                     <li><strong>Invoices</strong> – Manage the invoices.</li>
                     <li><strong>Items</strong> – Manage the items.</li>
+                    <li><strong>License</strong> – Manage the license app.</li>
+                    <li><strong>Update</strong> – Manage the app updates.</li>
+                    <li><strong>Cron Job</strong> – Setup a Cron Job to cleanup logs and execute app commands (Cache, Language, Cockie, View, Route clear and Dump-Autoload.</li>
                 </ul>
 
                 <hr>

@@ -139,7 +139,7 @@ class SettingsController extends Controller
                 }
 
                 // Check required folders in zip
-                $requiredFolders = ['app/', 'routes/', 'resources/'];
+                /*$requiredFolders = ['app/', 'routes/', 'resources/'];
                 $containsRequired = false;
 
                 for ($i = 0; $i < $zip->numFiles; $i++) {
@@ -150,7 +150,7 @@ class SettingsController extends Controller
                             break 2;
                         }
                     }
-                }
+                }*/
 
                 if (!$containsRequired) {
                     $zip->close();
@@ -303,32 +303,22 @@ class SettingsController extends Controller
     public function downloadZip()
     {
         $version = \App\Helpers\AppVersionHelper::getRemoteVersion();
-        // dd($version);
-
-        if (!$version) {
-            abort(500, 'Could not determine remote version.');
-        }
-
-        $licenseServerPath = Setting::orderBy('id', 'desc')->value('licenseserverpath');
-        $licenseServerPath = rtrim($licenseServerPath, '/');
-
-        // This should point to the ZIP file, e.g., /updates/update_v1.2.3.zip
-        $zipUrl = $licenseServerPath . "/releases/update_{$version['latest_version']}.zip";
+        $url = "https://your-server.com/releases/update_v{$version}.zip"; // adjust as needed
 
         try {
-            $response = Http::timeout(15)->get($zipUrl);
+            $response = Http::timeout(10)->get($url);
 
             if (!$response->successful()) {
                 abort(404, 'Update ZIP not found.');
             }
 
-            $filename = "update_{$version['latest_version']}.zip";
+            $filename = "update_v{$version}.zip";
 
             return response($response->body(), 200)
                 ->header('Content-Type', 'application/zip')
                 ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
         } catch (\Exception $e) {
-            abort(404, 'Failed to fetch update file.');
+            abort(500, 'Failed to fetch update file.');
         }
     }
 

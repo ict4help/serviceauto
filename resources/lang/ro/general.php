@@ -353,8 +353,6 @@ return [
     'Template_Page_Width' => 'Latimea sablonului',
     'container' => 'Ingusta',
     'container-fluid' => 'Lata',
-    'New_Update_Available' => 'Exista o versiune noua de actualizare',
-    'Download_Update_ZIP' => 'Descarca fisierul ZIP de actualizare',
     'Upload_ZIP' => 'Incarca fisierul ZIP',
     'Import' => 'Incarca',
     'Check_License' => 'Verifica Licenta',

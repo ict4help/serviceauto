@@ -202,37 +202,38 @@ class SettingsController extends Controller
         }
     }
 
-    protected function backupApp(string $backupPath)
+    protected function backupApp(string $backupPath, string $updateZipPath)
     {
+        $updateZip = new ZipArchive();
+
+        if ($updateZip->open($updateZipPath) !== true) {
+            throw new \Exception('Cannot open update ZIP.');
+        }
+
+        // Step 1: Collect all file paths from the update ZIP
+        $filesToBackup = [];
+        for ($i = 0; $i < $updateZip->numFiles; $i++) {
+            $zipEntry = $updateZip->getNameIndex($i);
+
+            // Skip directories
+            if (substr($zipEntry, -1) === '/') continue;
+
+            $filesToBackup[] = $zipEntry;
+        }
+
+        $updateZip->close();
+
+        // Step 2: Create backup ZIP
         $zip = new ZipArchive();
         if ($zip->open($backupPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
             throw new \Exception('Cannot create backup ZIP.');
         }
 
-        $foldersToBackup = [
-            // base_path(), // Backup the root folder
-            base_path('app\Models'), // Backup the Models folder
-            // base_path('app'), // Backup the app folder
-            // base_path('routes'), // Backup the routes folder
-            // base_path('resources'), // Backup the resources folder
-            // base_path('public'), // optional
-            // base_path('database'), // optional
-            // add other folders if needed
-        ];
+        foreach ($filesToBackup as $relativePath) {
+            $fullPath = base_path($relativePath);
 
-        foreach ($foldersToBackup as $folder) {
-            $files = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($folder),
-                \RecursiveIteratorIterator::LEAVES_ONLY
-            );
-
-            foreach ($files as $file) {
-                if (!$file->isDir()) {
-                    $filePath = $file->getRealPath();
-                    $relativePath = substr($filePath, strlen(base_path()) + 1);
-
-                    $zip->addFile($filePath, $relativePath);
-                }
+            if (file_exists($fullPath)) {
+                $zip->addFile($fullPath, $relativePath);
             }
         }
 

@@ -112,16 +112,13 @@ class SettingsController extends Controller
         try {
             $currentVersion = AppVersionHelper::getAppVersion();
 
-            // Store update zip
+            // Move uploaded zip to the storage path
             $zipFile->move(storage_path('app/updates'), 'update.zip');
+            $this->logUpdate("Update ZIP created at $zipFile");
 
             // BACKUP existing files that will be overwritten
             $this->backupApp($backupPath, $zipPath);
             $this->logUpdate("Backup created at $backupPath");
-
-            // Store update zip
-            $zipFile->move(storage_path('app/updates'), 'update.zip');
-            $this->logUpdate("Update ZIP created at $zipFile");
 
             $zip = new ZipArchive;
             if ($zip->open($zipPath) === TRUE) {

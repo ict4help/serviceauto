@@ -121,6 +121,7 @@ class SettingsController extends Controller
 
             // Store update zip
             $zipFile->move(storage_path('app/updates'), 'update.zip');
+            $this->logUpdate("Update ZIP created at $zipFile");
 
             $zip = new ZipArchive;
             if ($zip->open($zipPath) === TRUE) {
@@ -139,25 +140,6 @@ class SettingsController extends Controller
 
                 if (version_compare($versionInZip, $currentVersion, '<=')) {
                     throw new \Exception("Update version ($versionInZip) is not newer than current version ($currentVersion).");
-                }
-
-                // Check required folders in zip
-                $requiredFolders = ['app/', 'routes/', 'resources/'];
-                $containsRequired = false;
-
-                for ($i = 0; $i < $zip->numFiles; $i++) {
-                    $name = $zip->getNameIndex($i);
-                    foreach ($requiredFolders as $folder) {
-                        if (str_starts_with($name, $folder)) {
-                            $containsRequired = true;
-                            break 2;
-                        }
-                    }
-                }
-
-                if (!$containsRequired) {
-                    $zip->close();
-                    throw new \Exception('Invalid update ZIP structure. Missing key folders.');
                 }
 
                 $zip->extractTo($extractPath);

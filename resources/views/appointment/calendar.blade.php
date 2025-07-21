@@ -35,7 +35,7 @@
 @section('javascripts')
 
 <!-- <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js'></script> -->
-<script src="{{ url('quickadmin/calendar') }}/fullcalendar@_6.1.17_index.global.min.js"></script>
+<script src="{{ url('public/quickadmin/calendar') }}/fullcalendar@_6.1.17_index.global.min.js"></script>
 <script>
     // This is triggered by the button for new Appointment
     document.getElementById('openAppointmentModalBtn').addEventListener('click', function() {

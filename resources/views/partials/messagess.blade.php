@@ -20,7 +20,7 @@
 
 @if (session('error'))
     <!-- https://cdn.jsdelivr.net/npm/sweetalert2@11 -->
-	<script src="{{ url('quickadmin/js') }}/sweetalert2_11.js"></script> <!-- For error message popup -->
+	<script src="{{ url('public/quickadmin/js') }}/sweetalert2_11.js"></script> <!-- For error message popup -->
     <script>
         Swal.fire({
             icon: 'error',

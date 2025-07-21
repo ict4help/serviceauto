@@ -207,7 +207,7 @@ class AppointmentsController extends Controller
         $checkservices = Service::where('appointment_id', $id)->count();
 
         if ($checkservices > 0) {
-                return view('partials.error_modal', ['message' => __('general.Exist_Expenses')]);
+                return view('partials.error_modal', ['message' => __('general.Exist_Services')]);
         }else {
             $companies = Company::where('status', 'Active')->orderBy('name', 'desc')->get();
             $clients = User::role('Client')->active()->orderBy('name', 'desc')->get();

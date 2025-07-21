@@ -34,7 +34,7 @@
 						<li>Build on Laravel 10 Framework, PHP 8.2.26 and MySQL 9.1.0</li>
 						<li>Credentials to log in - admin@admin.com/admin123456</li>
 						<li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
-						<li><a href="https://serviceautodemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li>
+						<li><a href="https://serviceautodemo.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li>
 						<li><a href="https://youtu.be/tIaYPyiQZhU" target="_blank">Video Documentation</a></li>
 					</ul>
 					<h4 id="list-item-1">Changelog</h4>

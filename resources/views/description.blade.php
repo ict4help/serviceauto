@@ -14,7 +14,7 @@
         <div class="row gx-5">
             <div class="col">
                 <strong>Manage appointments, vehicles, services, expenses and monitor them in real time with our intuitive application.</strong>
-                <ul><li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li><li>Full Source Code Included</li><li>Credentials to log in - admin@admin.com/admin123456</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://serviceautodemo.allinsidemarket.eu/public/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/tIaYPyiQZhU" target="_blank">Video Documentation</a></li></ul>
+                <ul><li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li><li>Full Source Code Included</li><li>Credentials to log in - admin@admin.com/admin123456</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://serviceautodemo.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/tIaYPyiQZhU" target="_blank">Video Documentation</a></li></ul>
 
                 <hr>
 
@@ -28,7 +28,7 @@
 
                 <p>
                     <!-- <a href="{{url('description')}}" target="_blank">Check our Description</a> -->
-                    <a href="{{url('https://serviceautodemo.allinsidemarket.eu/public/description')}}" target="_blank">Check our Description</a>
+                    <a href="{{url('https://serviceautodemo.allinsidemarket.eu/description')}}" target="_blank">Check our Description</a>
                 </p>
 
                 <h3>Features</h3>

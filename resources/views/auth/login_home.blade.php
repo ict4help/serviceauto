@@ -3,7 +3,7 @@
         <div class="col-md-4">
             <div class="card shadow">
                 <div class="card-header text-white" style="background: #3F4E5E;">
-                    {{ __('general.Login') }}
+                    {{ __('general.Login1') }}
                 </div>
 
                 <form method="POST" action="{{ route('login') }}">

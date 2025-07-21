@@ -274,11 +274,11 @@ class SettingsController extends Controller
         Artisan::call('cache:forget available_locales');
         Artisan::call('config:clear');
         Artisan::call('view:clear');
-        system('composer dump-autoload');
+        /*system('composer dump-autoload');
         exec('composer dump-autoload');
-        passthru('composer dump-autoload');
+        passthru('composer dump-autoload');*/
         shell_exec('php artisan dump-autoload');
-        shell_exec('composer dump-autoload');
+        // shell_exec('composer dump-autoload');
         Artisan::call('route:clear');
 
         return back()->with('success', '✅ Cleanup completed successfully.');

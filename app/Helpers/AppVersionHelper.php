@@ -60,6 +60,8 @@ class AppVersionHelper
                 return [
                     'update_available' => false,
                     'licensed' => false,
+                    'client_version' => null,
+                    'latest_version' => null,
                     'message' => 'License server error.'
                 ];
             }

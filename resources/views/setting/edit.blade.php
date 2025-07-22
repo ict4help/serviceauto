@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.getElementById('check-license-btn').addEventListener('click', function () {
         fetch("{{ route('license.check') }}")
+        // console.log(window.location.pathname)
             .then(res => res.json().then(data => ({ status: res.status, body: data })))
             .then(({ status, body }) => {
                 const el = document.getElementById('license-result');

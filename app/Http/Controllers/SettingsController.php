@@ -31,7 +31,6 @@ class SettingsController extends Controller
 
     public function licenseCheck()
     {
-
         $result = LicenseHelper::checkLicense();
 
         $today = \Carbon\Carbon::today();
@@ -71,6 +70,7 @@ class SettingsController extends Controller
         }*/
 
         if (!$result['valid']) {
+            \Log::debug('License is Invalid');
             return response()->json([
                 'status' => 'Inactive',
                 'message' => __('messages.license_invalid', [
@@ -274,11 +274,7 @@ class SettingsController extends Controller
         Artisan::call('cache:forget available_locales');
         Artisan::call('config:clear');
         Artisan::call('view:clear');
-        /*system('composer dump-autoload');
-        exec('composer dump-autoload');
-        passthru('composer dump-autoload');*/
-        shell_exec('php artisan dump-autoload');
-        // shell_exec('composer dump-autoload');
+        shell_exec('composer dump-autoload');
         Artisan::call('route:clear');
 
         return back()->with('success', '✅ Cleanup completed successfully.');

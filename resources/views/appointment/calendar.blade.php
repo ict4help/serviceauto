@@ -294,7 +294,7 @@
     function initializeModalFormListeners() {
         $('#clientID').off('change').on('change', function (e) {
             const clientId = e.target.value;
-            const baseUrl = "{{ url('') }}"; // returns something like http://localhost/serviceauto/public
+            const baseUrl = "{{ url('/') }}"; // returns something like http://localhost/serviceauto
 
             if (!clientId) {
                 $('#vehicleID').empty().append('<option value="">{{ __('general.Select') }}</option>');

@@ -45,7 +45,7 @@
 						<li>Upload the serviceauto_market.zip and unzip it on your server, then download the composer and install it <a href="https://getcomposer.org/download/" target="_blank" rel="noreferrer">Composer Download</a></li>
 						<li>Download the DB (WAMP, LAMP, XAMP) on your server and follow the installation process provided by the DB vendor.</li>
 						<li> Open the DB  and create a table and a user named as you wish then give the user access to the DB.</li>          
-						<li>Type in the browser your domain name "http://example.com/public" and follow the installation steps filling the DB name, user, password then log in with the default Admin credentials and you will reach the Home page. If you have redirects on server (e.g. on cPanel) to redirect to  "http://example.com/public" then on browser type only "http://example.com"</li>
+						<li>Type in the browser your domain name "http://example.com" and follow the installation steps filling the DB name, user, password then log in with the default Admin credentials and you will reach the Home page.</li>
 						<li><i>The serviceauto_market.sql file is for DB disaster purpose only and contain the default settings of the app (from scratch - only the users and settings tables contain data, the other no). Import this file on the DB only in case of DB disaster and want to avoid the installation process.</i></li>
 						For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
 					</ul>

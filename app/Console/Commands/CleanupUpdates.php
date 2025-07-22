@@ -25,7 +25,7 @@ class CleanupUpdates extends Command
             if (preg_match('/backup_(\d{8})_\d+\.zip/', $file->getFilename(), $matches)) {
                 $fileDate = Carbon::createFromFormat('Ymd', $matches[1]);
                 $daysOld = $fileDate->diffInDays(now());
-                if ($daysOld > 30) {
+                if ($daysOld > 0) {
                     File::delete($file->getRealPath());
                     $this->info("Deleted backup by filename date: " . $file->getFilename());
                 }

@@ -322,7 +322,7 @@
                 return;
             }*/
             const clientId = e.target.value;
-            const baseUrl = "{{ url('') }}"; // returns something like http://localhost/serviceauto/public
+            const baseUrl = "{{ url('/') }}"; // returns something like http://localhost/serviceauto
 
             if (!clientId) {
                 $('#vehicleID').empty().append('<option value="">-- Select Vehicle --</option>');

@@ -56,7 +56,7 @@ class LicenseHelper
             ]);
 
             \Log::debug('License check response status: ' . $response->status());
-            \Log::debug('License check response body: ' . $response->body());
+            // \Log::debug('License check response body: ' . $response->body());
 
             if (!$response->ok()) {
                 // \Log::error("License check failed: HTTP " . $response->status() . ' - ' . $response->body());

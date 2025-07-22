@@ -39,7 +39,7 @@ return new class extends Migration
                 [
                 'timezone' => 'UTC',
                 'sitename' => 'ServiceAuto',
-                'licenseserverpath' => 'https://pms.allinsidemarket.eu/public',
+                'licenseserverpath' => 'https://pms.allinsidemarket.eu',
                 'show_site_logo' => 'YES',
                 'show_invoice_note' => 'YES',
                 'show_company_term' => 'YES',

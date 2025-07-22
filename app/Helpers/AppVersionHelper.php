@@ -30,6 +30,8 @@ class AppVersionHelper
             return [
                 'update_available' => false,
                 'licensed' => false,
+                'client_version' => null,
+                'latest_version' => null,
                 'message' => 'No license found.'
             ];
         }
@@ -39,6 +41,8 @@ class AppVersionHelper
             return [
                 'update_available' => false,
                 'licensed' => false,
+                'client_version' => null,
+                'latest_version' => null,
                 'message' => 'License server URL not configured.'
             ];
         }
@@ -54,6 +58,7 @@ class AppVersionHelper
             \Log::debug('licenseKey: ' . $licenseKey);
             \Log::debug('App version check response status: ' . $response->status());
             // \Log::debug('App version check response body: ' . $response->body());
+            \Log::debug('______________________');
 
             if (!$response->ok()) {
                 \Log::debug('License server error.');
@@ -80,6 +85,8 @@ class AppVersionHelper
             return [
                 'update_available' => false,
                 'licensed' => false,
+                'client_version' => null,
+                'latest_version' => null,
                 'message' => 'Connection failed: ' . $e->getMessage()
             ];
         }

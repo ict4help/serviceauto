@@ -66,29 +66,42 @@ class AppointmentsController extends Controller
 
         // Determine Text Color Based on Background Brightness
         $events = $appointments->map(function ($appointment) {
-            $bgColor = substr(md5($appointment->client_id), 0, 6);
-
-            // Convert hex to RGB
-            $r = hexdec(substr($bgColor, 0, 2));
-            $g = hexdec(substr($bgColor, 2, 2));
-            $b = hexdec(substr($bgColor, 4, 2));
-
-            // Calculate brightness (perceived luminance)
-            $brightness = ($r * 299 + $g * 587 + $b * 114) / 1000;
-
-            // Choose text color based on brightness
-            $textColor = $brightness > 128 ? '#000000' : '#FFFFFF';
-
+        // If status is 'Inactive', force black background and white text
+        if ($appointment->status === 'Inactive') {
             return [
-                'id'    => $appointment->id,
-                'title' => optional($appointment->clientName)->name . ' - ' . optional($appointment->vehicleName)->brand,
-                'start' => $appointment->appointment_date . 'T' . $appointment->appointment_time,
-                'end'   => $appointment->appointment_date . 'T' . ($appointment->appointment_time_end ?? $appointment->appointment_time),
-                'allDay' => false,
-                'color'       => "#$bgColor",     // background
-                'textColor'   => $textColor,      // text color
+                'id'        => $appointment->id,
+                'title'     => optional($appointment->clientName)->name . ' - ' . optional($appointment->vehicleName)->brand,
+                'start'     => $appointment->appointment_date . 'T' . $appointment->appointment_time,
+                'end'       => $appointment->appointment_date . 'T' . ($appointment->appointment_time_end ?? $appointment->appointment_time),
+                'allDay'    => false,
+                'color'     => '#000000',  // Black background
+                'textColor' => '#FFFFFF',  // White text
             ];
-        });
+        }
+
+        // Default logic for active appointments
+        $bgColor = substr(md5($appointment->client_id), 0, 6);
+
+        // Convert hex to RGB
+        $r = hexdec(substr($bgColor, 0, 2));
+        $g = hexdec(substr($bgColor, 2, 2));
+        $b = hexdec(substr($bgColor, 4, 2));
+
+        // Calculate brightness
+        $brightness = ($r * 299 + $g * 587 + $b * 114) / 1000;
+
+        $textColor = $brightness > 128 ? '#000000' : '#FFFFFF';
+
+        return [
+            'id'        => $appointment->id,
+            'title'     => optional($appointment->clientName)->name . ' - ' . optional($appointment->vehicleName)->brand,
+            'start'     => $appointment->appointment_date . 'T' . $appointment->appointment_time,
+            'end'       => $appointment->appointment_date . 'T' . ($appointment->appointment_time_end ?? $appointment->appointment_time),
+            'allDay'    => false,
+            'color'     => "#$bgColor",    // dynamic background
+            'textColor' => $textColor,     // adjusted for readability
+        ];
+    });
 
         return response()->json($events);
     }

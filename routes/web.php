@@ -61,7 +61,7 @@ Route::middleware(['auth'])->group(function () {
     //Setting
     Route::resource('setting', App\Http\Controllers\SettingsController::class)->middleware('check.admin.office');
     // Route::post('/setting/save', [App\Http\Controllers\SettingsController::class, 'save'])->name('setting.save');
-    Route::get('/license/check', [App\Http\Controllers\SettingsController::class, 'licenseCheck'])->name('license.check');
+    Route::get('/license-check', [App\Http\Controllers\SettingsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
     Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
     Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
     Route::post('/run-update-cleanup', [\App\Http\Controllers\SettingsController::class, 'runCleanup'])->name('update.cleanup');

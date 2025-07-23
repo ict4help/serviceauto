@@ -28,6 +28,7 @@ class LicenseHelper
         $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid SLASH after path
         $apiUrl = $licenseServerPath . '/api/verify-license';
 
+        \Log::debug('______________________');
         \Log::debug('License check URL: ' . $apiUrl);
 
         if (!$licenseKey) {

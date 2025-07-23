@@ -71,6 +71,7 @@ class SettingsController extends Controller
 
         if (!$result['valid']) {
             \Log::debug('License is Invalid');
+            
             return response()->json([
                 'status' => 'Inactive',
                 'message' => __('messages.license_invalid', [

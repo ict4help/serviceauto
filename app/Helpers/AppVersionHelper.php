@@ -23,6 +23,7 @@ class AppVersionHelper
         $licenseServerPath = rtrim($licenseServerPath, '/'); // Avoid trailing slash
         $apiUrl = $licenseServerPath . '/api/verify-appversion';
 
+        \Log::debug('______________________');
         \Log::debug('Update Server check URL: ' . $apiUrl);
 
         if (!$licenseKey) {
@@ -57,8 +58,7 @@ class AppVersionHelper
             \Log::debug('currentVersion: ' . $currentVersion);
             \Log::debug('licenseKey: ' . $licenseKey);
             \Log::debug('App version check response status: ' . $response->status());
-            // \Log::debug('App version check response body: ' . $response->body());
-            \Log::debug('______________________');
+            // \Log::debug('App version check response body: ' . $response->body());            
 
             if (!$response->ok()) {
                 \Log::debug('License server error.');

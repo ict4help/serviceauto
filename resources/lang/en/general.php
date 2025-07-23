@@ -172,7 +172,7 @@ return [
 
     //Appointment
     'Exist_Services' => 'Cannot be deleted since Service exist. Please, delete first all the related Services.',
-    'Create_Appointment_Info' => 'Click on a hour of the day in calendar to automatically select the time of the Appointment.',
+    'Create_Appointment_Info' => 'Click on a hour of the day in calendar to automatically select the time of the Appointment. The appointments in black background are Inactive - They already have Services related.',
 
     //Vehicle
     'Vehicle' => "Vehicle",

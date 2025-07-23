@@ -173,7 +173,7 @@ return [
 
     //Appointment
     'Exist_Services' => 'Nu se poate sterge pentru ca exista Service in relatie cu aceasta rezervare. Stergeti intai Service-urile.',
-    'Create_Appointment_Info' => 'Dati clic pe o ora din zi din calendar pentru a selecta automat ora programarii.',
+    'Create_Appointment_Info' => 'Dati clic pe o ora din zi din calendar pentru a selecta automat ora programarii. Programările cu fundal negru sunt Inactive - Au deja Servicii aferente.',
 
     //Vehicle
     'Vehicle' => "Masina",

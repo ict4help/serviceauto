@@ -109,6 +109,8 @@ return [
     'User_Update_Status' => 'The Status is in relation with the User Status',
     'Basic' => "No Role Users",
     'Back' => 'Back',
+    'PNG' => 'PNG',
+    'PDF' => '{DF}',
 
     //Login
     'Register_Status_Info' => 'The Register feature is not available. Please LOGIN as Admin and allow the button visibility and functionality in Settings!',
@@ -129,6 +131,11 @@ return [
     'Incomes_Last_Six_Months' => 'Incomes last 6 Months',
     'Labour_Last_Six_Months' => 'Labour Hours last 6 Months',
     'Services_Last_Six_Months' => 'Services last 6 Months',
+    'Total_Income' => 'Total Income',
+    'Download_As_PNG' => 'Download PNG',
+    'Download_PNG' => 'Download PNG',
+    'Download_PDF' => 'Download PDF',
+    'Download' => 'Download',
 
     //Menu
     'Appointments' => "Appointments",
@@ -173,6 +180,8 @@ return [
     //Appointment
     'Exist_Services' => 'Cannot be deleted since Service exist. Please, delete first all the related Services.',
     'Create_Appointment_Info' => 'Click on a hour of the day in calendar to automatically select the time of the Appointment. The appointments in black background are Inactive - They already have Services related.',
+    'Date' => 'Date',
+    'Time' => 'Time',
 
     //Vehicle
     'Vehicle' => "Vehicle",
@@ -341,10 +350,6 @@ return [
     'Vendor' => 'Vendor',
     'Vendors' => 'Vendors',
     'Exist_Vendor_Items' => 'Cannot be deleted since exist Items records related. Please make the Vendor Status as Inactive.',
-
-    //Appintment
-    'Date' => 'Date',
-    'Time' => 'Time',
 
     //Mechanic
     'Mechanic' => 'Mechanic',

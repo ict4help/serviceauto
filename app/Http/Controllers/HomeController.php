@@ -46,7 +46,7 @@ class HomeController extends Controller
             // End at the end of the current month
             $endDate = Carbon::now()->endOfMonth()->toDateString();
 
-            // Generate last 6 months keys for Expenses & Labour Hours
+            // Generate last 6 months keys for Incomes
             $months = collect();
             $current = Carbon::now()->startOfMonth();
             for ($i = 5; $i >= 0; $i--) {
@@ -54,6 +54,23 @@ class HomeController extends Controller
             }
 
             // 1. Get real data from DB for Expenses
+            $rawExpenses = Invoice::selectRaw("DATE_FORMAT(invoicedate, '%Y-%m') as month, SUM(total) as total")
+                ->whereBetween('invoicedate', [$months->first() . '-01', $months->last() . '-31'])
+                // ->where('status', 'Paid')
+                ->groupBy('month')
+                ->orderBy('month')
+                ->get()
+                ->pluck('total', 'month');
+
+            // Fill in missing months with 0 totals
+            $expenseslastsixmonths = $months->map(function ($month) use ($rawExpenses) {
+                return [
+                    'month' => $month,
+                    'total' => (float) ($rawExpenses[$month] ?? 0),
+                ];
+            });
+
+            // 2. Get real data from DB for Expenses to fetch the Incomes
             $rawIncomes = Invoice::selectRaw("DATE_FORMAT(invoicedate, '%Y-%m') as month, SUM(paid) as total")
                 ->whereBetween('invoicedate', [$months->first() . '-01', $months->last() . '-31'])
                 ->where('status', 'Paid')
@@ -88,7 +105,7 @@ class HomeController extends Controller
                 ];
             });
 
-            // 1. Get real service counts from DB for last 6 months
+            // 1. Get real Service counts from DB for last 6 months
             $serviceCountsRaw = Service::join('invoices', 'invoices.service_id', '=', 'services.id')
                 ->selectRaw("DATE_FORMAT(invoices.invoicedate, '%Y-%m') as month, COUNT(services.id) as service_count")
                 ->whereBetween('invoices.invoicedate', [$months->first() . '-01', $months->last() . '-31'])
@@ -121,7 +138,7 @@ class HomeController extends Controller
             $hoursall = Service::whereYear('created_at', date('Y'))->whereMonth('created_at', date('m'))->sum('labour_hours');
             $hoursmechanic = Service::whereHas('appointmentID', function ($query) {$query->whereYear('appointment_date', date('Y'))->whereMonth('appointment_date', date('m'));})->sum('labour_hours');
 
-            return view('home', compact('users', 'clients', 'incomeslastsixmonths', 'labourlastsixmonths', 'serviceCounts', 'vehicles', 'appointments', 'services', 'invoices', 'mechanics', 'vendors', 'items', 'itemlocations', 'incomes', 'expenses', 'hoursall', 'hoursmechanic'));
+            return view('home', compact('users', 'clients', 'expenseslastsixmonths', 'incomeslastsixmonths', 'labourlastsixmonths', 'serviceCounts', 'vehicles', 'appointments', 'services', 'invoices', 'mechanics', 'vendors', 'items', 'itemlocations', 'incomes', 'expenses', 'hoursall', 'hoursmechanic'));
 
         }elseif (Auth::user()->isMechanic()) {
             $appointments = Appointment::where('appointment_date', date('Y-m-d'))->where('status', 'Active')->with('mechanicName')->whereHas('mechanicName', function ($query) {$query->where('id', Auth::id());})->count();

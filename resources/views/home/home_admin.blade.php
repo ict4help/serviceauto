@@ -58,7 +58,35 @@
                 <!-- <div class="col-sm-12 col-md-6"> -->
                     <div class="card shadow-lg rounded-3">
                         <div class="card-header bg-dark text-white">
-                            {{ __('general.Incomes_Last_Six_Months') }}
+                            <span>{{ __('general.Expenses_Last_Six_Months') }}</span>   
+                            <button id="downloadExpensesPngChart" class="btn btn-xs btn-outline-light float-end">
+                                <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
+                            </button>
+                            <button id="downloadExpensesPdfChart" class="btn btn-xs btn-outline-light float-end">
+                              <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
+                          </button>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="expensesChart" style="height: 400px;"></canvas>
+                        </div>
+                    </div>
+                <!-- </div> -->
+            <!-- </div> -->
+        </div>
+
+        <div class="col-sm-12 col-md-6 mb-4">
+            <!-- Section for Interactive Charts -->
+            <!-- <div class="row justify-content-center mb-4"> -->
+                <!-- <div class="col-sm-12 col-md-6"> -->
+                    <div class="card shadow-lg rounded-3">
+                        <div class="card-header bg-dark text-white">
+                            <span>{{ __('general.Incomes_Last_Six_Months') }}</span>   
+                            <button id="downloadIncomesPngChart" class="btn btn-xs btn-outline-light float-end">
+                                <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
+                            </button>
+                            <button id="downloadIncomesPdfChart" class="btn btn-xs btn-outline-light float-end">
+                              <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
+                          </button>
                         </div>
                         <div class="card-body">
                             <canvas id="incomesChart" style="height: 400px;"></canvas>
@@ -74,7 +102,13 @@
                 <!-- <div class="col-sm-12 col-md-6"> -->
                     <div class="card shadow-lg rounded-3">
                         <div class="card-header bg-dark text-white">
-                            {{ __('general.Labour_Last_Six_Months') }}
+                            <span>{{ __('general.Labour_Last_Six_Months') }}</span>
+                            <button id="downloadLabourPngChart" class="btn btn-xs btn-outline-light float-end">
+                                <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
+                            </button>
+                            <button id="downloadLabourPdfChart" class="btn btn-xs btn-outline-light float-end">
+                              <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
+                          </button>
                         </div>
                         <div class="card-body">
                             <canvas id="labourChart" style="height: 400px;"></canvas>
@@ -84,13 +118,19 @@
             <!-- </div> -->
         </div>
 
-        <div class="col-sm-12 col-md-12 mb-4">
+        <div class="col-sm-12 col-md-6 mb-4">
             <!-- Section for Interactive Charts -->
             <!-- <div class="row justify-content-center mb-4"> -->
                 <!-- <div class="col-sm-12 col-md-6"> -->
                     <div class="card shadow-lg rounded-3">
                         <div class="card-header bg-dark text-white">
                             {{ __('general.Services_Last_Six_Months') }}
+                            <button id="downloadChart" class="btn btn-xs btn-outline-light float-end">
+                                <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
+                            </button>
+                            <button id="downloadPdfChart" class="btn btn-xs btn-outline-light float-end">
+                              <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
+                          </button>
                         </div>
                         <div class="card-body">
                             <canvas id="serviceChart" style="height: 400px;"></canvas>
@@ -238,6 +278,7 @@
 @endsection
 
 @section('javascripts')
+    @include('invoice.expenses_home_chart')
     @include('invoice.incomes_home_chart')
     @include('service.labour_home_chart')
     @include('service.service_home_chart')

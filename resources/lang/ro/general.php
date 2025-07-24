@@ -110,6 +110,8 @@ return [
     'User_Update_Status' => 'Starea este legata de cea a Utilizatorului',
     'Basic' => "Utilizatori fara Rol",
     'Back' => 'Inapoi',
+    'PNG' => 'PNG',
+    'PDF' => '{DF}',
 
     //Login
     'Register_Status_Info' => 'Functia de inregistrare nu este disponibila. Va rugam sa va AUTENTIFICAȚI ca Admin si sa activati vizibilitatea si functionalitatea butonului in Setari!',
@@ -130,6 +132,10 @@ return [
     'Incomes_Last_Six_Months' => 'Venituri in ultimele 6 luni',
     'Labour_Last_Six_Months' => 'Ore lucrate in ultimele 6 luni',
     'Services_Last_Six_Months' => 'Servicii in ultimele 6 luni',
+    'Total_Income' => 'Venit Total',
+    'Download_PNG' => 'Descarcă PNG',
+    'Download_PDF' => 'Descarcă PDF',
+    'Download' => 'Descarca',
 
     //Menu
     'Clients' => "Clienti",
@@ -174,6 +180,8 @@ return [
     //Appointment
     'Exist_Services' => 'Nu se poate sterge pentru ca exista Service in relatie cu aceasta rezervare. Stergeti intai Service-urile.',
     'Create_Appointment_Info' => 'Dati clic pe o ora din zi din calendar pentru a selecta automat ora programarii. Programările cu fundal negru sunt Inactive - Au deja Servicii aferente.',
+    'Date' => 'Data',
+    'Time' => 'Ora',
 
     //Vehicle
     'Vehicle' => "Masina",
@@ -384,10 +392,6 @@ return [
     'Vendor' => 'Furnizor',
     'Vendors' => 'Furnizori',
     'Exist_Vendor_Items' => 'Stergerea nu este permisă deoarece sunt înregistrări in Produse legate de acest Furnizor. Va rugam sa setati Furnizorul ca Inactiv.',
-
-    //Appintment
-    'Date' => 'Data',
-    'Time' => 'Ora',
 
     //Mechanic
     'Mechanic' => 'Mecanic',

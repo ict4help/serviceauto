@@ -116,7 +116,7 @@ class HomeController extends Controller
                 ->pluck('service_count', 'month');
 
             // 2. Fill in missing months with 0
-            $serviceCounts = $months->map(function ($month) use ($serviceCountsRaw) {
+            $servicelastsixmonths = $months->map(function ($month) use ($serviceCountsRaw) {
                 return [
                     'month' => $month,
                     'service_count' => (int) ($serviceCountsRaw[$month] ?? 0),
@@ -138,7 +138,7 @@ class HomeController extends Controller
             $hoursall = Service::whereYear('created_at', date('Y'))->whereMonth('created_at', date('m'))->sum('labour_hours');
             $hoursmechanic = Service::whereHas('appointmentID', function ($query) {$query->whereYear('appointment_date', date('Y'))->whereMonth('appointment_date', date('m'));})->sum('labour_hours');
 
-            return view('home', compact('users', 'clients', 'expenseslastsixmonths', 'incomeslastsixmonths', 'labourlastsixmonths', 'serviceCounts', 'vehicles', 'appointments', 'services', 'invoices', 'mechanics', 'vendors', 'items', 'itemlocations', 'incomes', 'expenses', 'hoursall', 'hoursmechanic'));
+            return view('home', compact('users', 'clients', 'expenseslastsixmonths', 'incomeslastsixmonths', 'labourlastsixmonths', 'servicelastsixmonths', 'vehicles', 'appointments', 'services', 'invoices', 'mechanics', 'vendors', 'items', 'itemlocations', 'incomes', 'expenses', 'hoursall', 'hoursmechanic'));
 
         }elseif (Auth::user()->isMechanic()) {
             $appointments = Appointment::where('appointment_date', date('Y-m-d'))->where('status', 'Active')->with('mechanicName')->whereHas('mechanicName', function ($query) {$query->where('id', Auth::id());})->count();

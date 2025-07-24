@@ -125,10 +125,10 @@
                     <div class="card shadow-lg rounded-3">
                         <div class="card-header bg-dark text-white">
                             {{ __('general.Services_Last_Six_Months') }}
-                            <button id="downloadChart" class="btn btn-xs btn-outline-light float-end">
+                            <button id="downloadServicePngChart" class="btn btn-xs btn-outline-light float-end">
                                 <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
                             </button>
-                            <button id="downloadPdfChart" class="btn btn-xs btn-outline-light float-end">
+                            <button id="downloadServicePdfChart" class="btn btn-xs btn-outline-light float-end">
                               <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
                           </button>
                         </div>

@@ -49,6 +49,7 @@ return new class extends Migration
                 'status' => 'Active',
                 'email' => 'admin@admin.com',
                 'password' => '$2y$12$4JqIW4q8DFoEoBVyAFo2jO2RcojWK4gfR93NeInXmatXRl2k9Yp4K', //admin123456
+                'language' => 'en',
                 'created_by' => '1',
                 'updated_by' => '1',
                 ]

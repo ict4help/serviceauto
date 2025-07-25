@@ -22,7 +22,7 @@
 					<p><a class="list-group-item-action" href="#list-item-5">License</a></p>
 					<p><a class="list-group-item-action" href="#list-item-6">Site & DB & Email Configuration</a></p><hr>
 					<p><a class="list-group-item-action" href="#list-item-7">Developer Guide</a></p>
-					<p><a class="list-group-item-action" href="#list-item-8">Setting</a></p>
+					<p><a class="list-group-item-action" href="#list-item-8">Settings</a></p>
 				</div>
 			</div>
 

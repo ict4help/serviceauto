@@ -54,6 +54,8 @@ return new class extends Migration
                 'appversion' => '2.1.0',
                 'created_by' => '1',
                 'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
             )
         );

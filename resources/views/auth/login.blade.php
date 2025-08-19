@@ -65,8 +65,7 @@
 
                     </form>
                     @php
-                    use App\Models\Setting;
-                        $registerstatus = Setting::orderBy('id', 'desc')->value('registerstatus');
+                        $registerstatus = App\Models\Setting::orderBy('id', 'desc')->value('registerstatus');
                     @endphp
                     @if($registerstatus == 'NO')
                         <hr>

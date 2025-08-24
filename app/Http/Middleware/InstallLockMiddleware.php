@@ -14,10 +14,11 @@ class InstallLockMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    /*public function handle(Request $request, Closure $next): Response
     {
 
-        $lockFilePath = base_path('install/installed.lock');
+        // $lockFilePath = base_path('install/installed.lock');
+        $lockFilePath = storage_path('installed.lock');
 
         // If app is installed and NOT trying to view step3, redirect to home
         if (File::exists($lockFilePath)) {
@@ -26,6 +27,20 @@ class InstallLockMiddleware
             }
         }
         
+        return $next($request);
+    }*/
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        $lockFilePath = storage_path('installed.lock');
+
+        if (File::exists($lockFilePath)) {
+            // If user is trying to access installer routes after installation
+            if ($request->is('install*')) {
+                return redirect('/'); // send them home
+            }
+        }
+
         return $next($request);
     }
 }

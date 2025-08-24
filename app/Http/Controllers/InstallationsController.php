@@ -83,11 +83,20 @@ class InstallationsController extends Controller
 
         Artisan::call('config:clear');
 
-        // Set the next step
-        session()->put('step', '2');
+        try {
+            \DB::purge();
+            \DB::reconnect();
+            \DB::connection()->getPdo();
 
-        // Redirect to the next step page
-        return redirect()->route('install.step');
+            // ✅ Only advance if connection works
+            session()->put('step', '2');
+
+            return redirect()->route('install.step');
+        } catch (\Exception $e) {
+            // ❌ Stay on step 1 if DB fails
+            session()->put('step', '1');
+            return back()->withErrors(['db' => 'Database connection failed: ' . $e->getMessage()]);
+        }
     }
 
     public function step2()
@@ -104,14 +113,27 @@ class InstallationsController extends Controller
 
     public function runMigration()
     {
+        if (session('step') !== '2') {
+            return redirect()->route('install.step1')
+                ->with('error', 'Please complete Step 1 before running migrations.');
+        }
+
         try {
+            \DB::connection()->getPdo();
+
             Artisan::call('migrate', ['--force' => true]);
+
             File::put($this->lockFilePath, 'installed');
-            /*session()->put('step', '3');
-            return redirect('/install');*/
+
+            // ✅ Move to step 3 only after success
+            session()->put('step', '3');
+
             return redirect()->route('install.step3');
         } catch (\Exception $e) {
+            // ❌ Keep them on step 2
+            session()->put('step', '2');
             return back()->with('error', 'Migration failed: ' . $e->getMessage());
         }
     }
+
 }

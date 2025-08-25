@@ -1,6 +1,6 @@
 <?php
 
-$version = '2.1.1'; // Set your new version here
+$version = '2.1.2'; // Set your new version here
 
 // Run git command to get modified or staged files
 // To get all changes (staged + unstaged), use: git diff --name-only && git diff --name-only --cached
@@ -16,7 +16,7 @@ if (empty($modifiedFiles)) {
 
 // Output ZIP file path
 // $outputZip = __DIR__ . '/update_' . str_replace('.', '_', $version) . '.zip';
-$outputZip = __DIR__ . '/update_' . $version . '.zip';
+$outputZip = __DIR__ . '/update_serviceauto_' . $version . '.zip';
 
 // Create ZIP archive
 $zip = new ZipArchive();
@@ -30,8 +30,8 @@ $zip->addFromString('version.txt', $version);
 
 foreach ($modifiedFiles as $file) {
     // Skip deleted files or files outside the repo (just in case)
-    if (!file_exists($file) || is_dir($file)) {
-        echo "Skipping $file (not found or directory)\n";
+    if (!file_exists($file) || is_dir($file) || realpath($file) === __FILE__) {
+        echo "Skipping $file (not found, directory, or the script itself)\n";
         continue;
     }
     $localName = str_replace('\\', '/', $file); // Normalize slashes for ZIP

@@ -100,7 +100,7 @@ class AppVersionHelper
         }
 
         // $url = "https://your-server.com/releases/update_v{$version}.zip";
-        $url = "$licenseServerPath . '/releases/update_{$version['latest_version']}.zip'";
+        $url = "$licenseServerPath . '/public/releases/serviceauto/update_serviceauto_{$version['latest_version']}.zip'";
 
         try {
             $response = Http::timeout(5)->head($url);

@@ -652,7 +652,6 @@ class ComposerStaticInit88970a0117c062eed55fa8728fc43833
         'App\\Models\\InvoiceItem' => __DIR__ . '/../..' . '/app/Models/InvoiceItem.php',
         'App\\Models\\Item' => __DIR__ . '/../..' . '/app/Models/Item.php',
         'App\\Models\\ItemLocation' => __DIR__ . '/../..' . '/app/Models/ItemLocation.php',
-        'App\\Models\\Mechanic' => __DIR__ . '/../..' . '/app/Models/Mechanic.php',
         'App\\Models\\Service' => __DIR__ . '/../..' . '/app/Models/Service.php',
         'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
         'App\\Models\\Tax' => __DIR__ . '/../..' . '/app/Models/Tax.php',

@@ -52,7 +52,6 @@ return array(
     'App\\Models\\InvoiceItem' => $baseDir . '/app/Models/InvoiceItem.php',
     'App\\Models\\Item' => $baseDir . '/app/Models/Item.php',
     'App\\Models\\ItemLocation' => $baseDir . '/app/Models/ItemLocation.php',
-    'App\\Models\\Mechanic' => $baseDir . '/app/Models/Mechanic.php',
     'App\\Models\\Service' => $baseDir . '/app/Models/Service.php',
     'App\\Models\\Setting' => $baseDir . '/app/Models/Setting.php',
     'App\\Models\\Tax' => $baseDir . '/app/Models/Tax.php',

@@ -150,6 +150,7 @@ Route::middleware(['auth'])->group(function () {
     
     // Services
     Route::resource('service', App\Http\Controllers\ServicesController::class);
+    Route::get('/labour-hours', [App\Http\Controllers\ServicesController::class, 'labourHoursMechanic'])->name('service.labourhours');
 
     //Setting-Commands
     Route::post('cacheclear', function () {

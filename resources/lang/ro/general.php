@@ -112,6 +112,7 @@ return [
     'Back' => 'Inapoi',
     'PNG' => 'PNG',
     'PDF' => '{DF}',
+    'Month' => 'Luna',
 
     //Login
     'Register_Status_Info' => 'Functia de inregistrare nu este disponibila. Va rugam sa va AUTENTIFICAȚI ca Admin si sa activati vizibilitatea si functionalitatea butonului in Setari!',

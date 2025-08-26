@@ -111,6 +111,7 @@ return [
     'Back' => 'Back',
     'PNG' => 'PNG',
     'PDF' => '{DF}',
+    'Month' => 'Month',
 
     //Login
     'Register_Status_Info' => 'The Register feature is not available. Please LOGIN as Admin and allow the button visibility and functionality in Settings!',

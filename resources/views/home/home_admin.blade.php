@@ -44,7 +44,7 @@
         <div class="col-md-6 mb-4">
                 <div class="card shadow-lg">
                     <div class="card-header bg-warning text-black">
-                        <div>{{ __('general.Hours_This_Month') }} <span class="float-end">{{ $hoursall }}</span></div>
+                        <div><a href="{{ route('service.labourhours') }}" class="text-black">{{ __('general.Hours_This_Month') }}</a><span class="float-end">{{ $hoursall }}</span></div>
                     </div>
                     <div class="card-body">                        
                         <!-- <p class="text-center"><i class="bi bi-people-fill" style="font-size: 120px;"></i></p> -->

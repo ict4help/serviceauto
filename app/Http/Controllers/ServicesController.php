@@ -12,6 +12,7 @@ use App\Models\Client;
 use App\Models\Mechanic;
 use App\Models\Vehicle;
 use App\Models\Invoice;
+use Carbon\Carbon;
 use DB;
 use Auth;
 
@@ -206,5 +207,26 @@ class ServicesController extends Controller
         }else{        
             return redirect()->back()->with('error', __('general.Delete_Admin_User_Not_Allowed_If_No_Admin'));
         }
+    }
+
+    public function labourHoursMechanic()
+    {
+        $year = date('Y');
+        $month = date('m');
+        
+        $labourhours = Invoice::selectRaw("DATE_FORMAT(invoicedate, '%Y-%m') as month, users.name as mechanic, SUM(services.labour_hours) as labour_hours
+        ")
+            ->leftJoin('services', 'invoices.service_id', '=', 'services.id')
+            ->leftJoin('appointments', 'services.appointment_id', '=', 'appointments.id')
+            ->leftJoin('users', 'appointments.mechanic_id', '=', 'users.id')
+            ->whereYear('invoices.invoicedate', $year)
+            ->whereMonth('invoices.invoicedate', $month)
+            ->groupBy('month', 'users.name')
+            ->orderBy('month')
+            ->get();
+
+        // dd($labourhours);
+
+        return view('service.labourhours', compact('labourhours'));
     }
 }

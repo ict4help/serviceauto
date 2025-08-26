@@ -7,8 +7,6 @@ use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\Appointment;
 use App\Models\Service;
-use App\Models\Mechanic;
-use App\Models\Vendor;
 use App\Models\Item;
 use App\Models\ItemLocation;
 use App\Models\Invoice;

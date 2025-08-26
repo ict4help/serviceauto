@@ -9,7 +9,6 @@ use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\Company;
 use App\Models\Appointment;
-use App\Models\Client;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\Item;

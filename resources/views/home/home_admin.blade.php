@@ -22,7 +22,7 @@
         <div class="col-md-3 mb-4">
                 <div class="card shadow-lg">
                     <div class="card-header bg-dark text-white">
-                        <div>{{ __('general.Expenses_This_Month') }} <span class="float-end">{{ $expenses }}</span></div>
+                        <div><a href="{{ route('invoice.expense') }}" class="text-white">{{ __('general.Expenses_This_Month') }}</a><span class="float-end">{{ $expenses }}</span></div>
                     </div>
                     <div class="card-body">                        
                         <!-- <p class="text-center"><i class="bi bi-people-fill" style="font-size: 120px;"></i></p> -->
@@ -33,7 +33,7 @@
         <div class="col-md-3 mb-4">
                 <div class="card shadow-lg">
                     <div class="card-header bg-success text-white">
-                        <div>{{ __('general.Incomes_This_Month') }} <span class="float-end">{{ $incomes }}</span></div>
+                        <div><a href="{{ route('invoice.income') }}" class="text-black">{{ __('general.Incomes_This_Month') }}</a><span class="float-end">{{ $incomes }}</span></div>
                     </div>
                     <div class="card-body">                        
                         <!-- <p class="text-center"><i class="bi bi-people-fill" style="font-size: 120px;"></i></p> -->

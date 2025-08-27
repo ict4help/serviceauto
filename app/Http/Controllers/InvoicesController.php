@@ -408,8 +408,7 @@ class InvoicesController extends Controller
                 'created_by' => Auth::user()->id,
             ]);
         }
-
-        return redirect()->back()->with('success', 'Clone executed with success!');
+            return redirect()->back()->with('success', 'Clone executed with success!');
     }
 
     /**
@@ -420,9 +419,7 @@ class InvoicesController extends Controller
         //
         $invoice = Invoice::findOrFail($id);
 
-        //dd($invoice);
-
-        
+        //dd($invoice);        
 
         if (Auth::user()->isAdmin() OR Auth::user()->isOffice()) {
             
@@ -444,13 +441,46 @@ class InvoicesController extends Controller
 
             DB::statement("ALTER TABLE invoices AUTO_INCREMENT = 1");
 
-        }else{
-        
+        }else{        
             return redirect()->back()->with('error', __('general.This_command_Is_Prohibited'));
-
         }
+            return redirect()->route('invoice.index')->with('success', __('general.Record_Deleted'));
+    }
 
-        return redirect()->route('invoice.index')->with('success', __('general.Record_Deleted'));
+    public function invoiceIncome()
+    {
+        $year = date('Y');
+        $month = date('m');
+        
+        $incomes = Invoice::selectRaw("DATE_FORMAT(invoicedate, '%Y-%m') as month, companies.name as company, companies.default_currency as currency, invoice_number as invoice_number, SUM(paid) as income, paid as income")
+            ->leftJoin('companies', 'invoices.company_id', '=', 'companies.id')
+            ->whereYear('invoices.invoicedate', $year)
+            ->whereMonth('invoices.invoicedate', $month)
+            ->groupBy('month', 'invoice_number')
+            ->orderBy('month')
+            ->get();
+
+        // dd($incomes);
+
+        return view('invoice.income', compact('incomes'));
+    }
+
+    public function invoiceExpense()
+    {
+        $year = date('Y');
+        $month = date('m');
+        
+        $expenses = Invoice::selectRaw("DATE_FORMAT(invoicedate, '%Y-%m') as month, companies.name as company, companies.default_currency as currency, invoice_number as invoice_number, SUM(paid) as income, total as expense")
+            ->leftJoin('companies', 'invoices.company_id', '=', 'companies.id')
+            ->whereYear('invoices.invoicedate', $year)
+            ->whereMonth('invoices.invoicedate', $month)
+            ->groupBy('month', 'invoice_number')
+            ->orderBy('month')
+            ->get();
+
+        // dd($expenses);
+
+        return view('invoice.expense', compact('expenses'));
     }
 
 }

@@ -140,6 +140,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/invoice/{id}/pdf', [App\Http\Controllers\InvoicesController::class, 'generatePDF'])->name('invoice.generatePDF');
     Route::get('/invoice/{id}/clone', [App\Http\Controllers\InvoicesController::class, 'cloneInvoice'])->name('invoice.cloneInvoice');
     Route::get('/get-services-by-client/{client}', [App\Http\Controllers\InvoicesController::class, 'getServicesByClient']);
+    Route::get('/invoice-income', [App\Http\Controllers\InvoicesController::class, 'invoiceIncome'])->name('invoice.income');
+    Route::get('/invoice-expense', [App\Http\Controllers\InvoicesController::class, 'invoiceExpense'])->name('invoice.expense');
 
     //InvoiceItem
     Route::resource('invoiceitem', 'App\Http\Controllers\InvoiceItemsController');

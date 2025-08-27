@@ -29,8 +29,8 @@
                     </div>
                 </div>                
             </form>
-            @foreach($logs as $log)
-                <div>{{ $log }}</div>
+            @foreach($updatelogs as $updatelog)
+                <div>{{ $updatelog }}</div>
             @endforeach
         </div>
     </div>

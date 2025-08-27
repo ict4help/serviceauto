@@ -345,20 +345,42 @@ class SettingsController extends Controller
         $timezones = Timezone::all();
         $appversion = Setting::value('appversion');
 
-        $logFile = storage_path('logs/update.log');
+        $updateLogFile = storage_path('logs/update.log');        
 
-        if (!file_exists($logFile)) {
-            $logs = ['N/A'];
+        if (!file_exists($updateLogFile)) {
+            $updatelogs = ['N/A'];
         } else {
             // Read last 100 lines for performance
-            $logs = array_reverse(array_filter(array_slice(file($logFile), -100)));
+            $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
+        }
+
+        $logFile = storage_path('logs/laravel.log');
+        $linesToShow = 100; // number of last lines to display
+
+        if (!File::exists($logFile)) {
+            $logs = 'No logs found.';
+        } else {
+            // Read all lines
+            $lines = file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+            if (empty($lines)) {
+                $logs = 'No logs found.';
+            } else {
+                // Get the last $linesToShow lines
+                $lastLines = array_slice($lines, -$linesToShow);
+
+                // Reverse so latest lines are at the top
+                $lastLines = array_reverse($lastLines);
+
+                $logs = implode("\n", $lastLines);
+            }
         }
 
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
         $icondelete = DB::table('icons')->value('icon_delete');
 
-        return view('setting.edit', compact('setting', 'users', 'userscount', 'vehicles', 'vehiclescount', 'companies', 'companiescount', 'itemscount', 'vendors', 'vendorscount', 'timezones', 'logs', 'appversion', 'iconview', 'iconedit', 'icondelete'));
+        return view('setting.edit', compact('setting', 'users', 'userscount', 'vehicles', 'vehiclescount', 'companies', 'companiescount', 'itemscount', 'vendors', 'vendorscount', 'timezones', 'updatelogs', 'logs', 'appversion', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

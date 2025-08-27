@@ -121,11 +121,21 @@
 	</div>
 	<div class="accordion-item">
 		<h2 class="accordion-header">
-		<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUpdatesLogs" aria-expanded="false" aria-controls="collapseUpdatesLogs">{{ __('general.Updates') }}</button>
+		<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUpdates" aria-expanded="false" aria-controls="collapseUpdates">{{ __('general.Updates') }}</button>
 		</h2>
-		<div id="collapseUpdatesLogs" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+		<div id="collapseUpdates" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
 			<div class="accordion-body">
-				@include('setting.updatelogs')
+				@include('setting.updates')
+			</div>
+		</div>
+	</div>
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+		<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLogs" aria-expanded="false" aria-controls="collapseLogs">{{ __('general.Logs') }}</button>
+		</h2>
+		<div id="collapseLogs" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+			<div class="accordion-body">
+				@include('setting.logs')
 			</div>
 		</div>
 	</div>

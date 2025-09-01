@@ -33,7 +33,7 @@
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Run_Cron_Job_Artisan_Command_Windows_Info') }}"></i></span>
                             <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\serviceauto\artisan run:artisancommands >> C:\wamp64\www\serviceauto\storage\logs\cron.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
-                            <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yoursite && /usr/local/bin/ea-php82(or your_php_version) artisan run:artisancommands >> /tmp/cronArtisanCommands.log 2>&1' }}" disabled>
+                            <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/sitename && /usr/local/bin/ea-php82(or your_php_version) artisan run:artisancommands >> /tmp/cronArtisanCommands.log 2>&1' }}" disabled>
                         </div>
 
                         <hr>
@@ -43,7 +43,7 @@
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Run_Cron_Job_Update_Clear_Windows_Info') }}"></i></span>
                             <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\serviceauto\artisan run:updatecleanup >> C:\wamp64\www\serviceauto\storage\logs\cron.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
-                            <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yoursite && /usr/local/bin/ea-php82(or your_php_version) artisan run:updatecleanup >> /tmp/cronUpdateLogs.log 2>&1' }}" disabled>
+                            <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/sitename && /usr/local/bin/ea-php82(or your_php_version) artisan run:updatecleanup >> /tmp/cronUpdateLogs.log 2>&1' }}" disabled>
                         </div>
                     </div>         
                 </div>                

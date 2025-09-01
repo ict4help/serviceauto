@@ -38,11 +38,11 @@ class HomeController extends Controller
             $clients = User::role('Client')->orderBy('name', 'desc')->count();
             // Define the date range: 6 full months ago to the end of curent month
             // Start from 6 months ago (beginning of the month)
-            $startDate = Carbon::now()->subMonthsNoOverflow(5)->startOfMonth()->toDateString();
+            // $startDate = Carbon::now()->subMonthsNoOverflow(5)->startOfMonth()->toDateString();
             // This is the last month
             // $endDate = Carbon::now()->subMonthNoOverflow()->endOfMonth()->toDateString();
             // End at the end of the current month
-            $endDate = Carbon::now()->endOfMonth()->toDateString();
+            // $endDate = Carbon::now()->endOfMonth()->toDateString();
 
             // Generate last 6 months keys for Incomes
             $months = collect();

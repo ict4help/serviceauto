@@ -339,7 +339,7 @@ return [
     'Site_Logo_Info' => 'Inlocuiti fisierul <logo.png> cu cel nou de la adresa: calea_catre_folder\serviceauto\public\myfiles\uploads\logo (pastrati numele si extensia logo.png)',
     'Show_Site_Logo' => 'Arata Logo in Exportul Facturii',
     'Site_Favicon' => 'Favicon Site',
-    'Site_Favicon_Info' => 'Inlocuieste fisierul <favicon.ico> cu cel nou de la adresa: path_to_folder\serviceauto\public (pastrati numele si extensia favicon.ico)',
+    'Site_Favicon_Info' => 'Inlocuieste fisierul <favicon.ico> cu cel nou de la adresa: calea_catre_folder\serviceauto\public (pastrati numele si extensia favicon.ico)',
     'Show_Invoice_Note' => 'Arata Nota din Factura in Exportul Facturii',
     'Show_Company_Note' => 'Arata Nota Companiei in Exportul Facturii',
     'Show_Company_Term' => 'Arata Termenii Companiei in Exportul Facturii',

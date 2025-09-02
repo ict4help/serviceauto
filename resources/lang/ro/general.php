@@ -49,6 +49,7 @@ return [
     'Home_Welcome_Logged_User' => 'Bine ati venit pe site!',
     'Home_Logged_User' => 'Esti autentificat ca utilizator! Un administrator iti va schimba rolul cat mai curand posibil, dupa aceea poti urmari rezervarile!',
     'Readme' => 'Citeste',
+    'AllRightReserved' => 'Toate drepturile rezervate',
 
     //General
     'Admin' => 'Admin',

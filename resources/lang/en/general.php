@@ -49,6 +49,7 @@ return [
     'Home_Welcome_Logged_User' => 'Welcome to our website!',
     'Home_Logged_User' => 'You are logged as User! An Admin will change your Role asap, then you can follow your appointments!',
     'Readme' => 'Readme',
+    'AllRightReserved' => 'All rights reserved',
 
     //General
     'Admin' => 'Admin',

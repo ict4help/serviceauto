@@ -37,13 +37,7 @@ class ProfilesController extends Controller
         //dd($passwordcheck);
 
         if (!$passwordcheck AND !$passwordconfirmcheck) {
-            Request::validate([
-                'name' => ['required', 'string', 'min:4', 'max:45'],
-                'username' => ['required', 'string', 'min:4', 'max:10'],
-                'email' => ['required', 'string', 'lowercase', 'email', 'min:4', 'max:45'],
-                // 'password' => ['required', Rules\Password::defaults()],
-            ]);            
-            $profile = User::where('id', Auth::user()->id)->update([
+            $request = User::where('id', Auth::user()->id)->update([
                 // 'role_id' => Request::get('role_id'),
                 'name' => Request::get('name'),
                 'username' => Request::get('username'),
@@ -51,18 +45,17 @@ class ProfilesController extends Controller
                 // 'status' => Request::get('status'),
                 'updated_by' => Auth::user()->id,
             ]);
+            return redirect()->back()->with('success', __('general.Record_Updated'));
+
         }elseif(!$passwordcheck OR !$passwordconfirmcheck) {
             return redirect()->back()->with('error', __('general.Password_And_Confirm_Required'));
         }elseif($passwordcheck !== $passwordconfirmcheck) {
             return redirect()->back()->with('error', __('general.Password_Does_Not_Match'));
         }else{
             Request::validate([
-                'name' => ['required', 'string', 'min:4', 'max:45'],
-                'username' => ['required', 'string', 'min:4', 'max:10'],
-                'email' => ['required', 'string', 'lowercase', 'email', 'min:4', 'max:45'],
                 'password' => ['required', Rules\Password::defaults()],
             ]);
-            $profile = User::where('id', Auth::user()->id)->update([
+            $request = User::where('id', Auth::user()->id)->update([
                 // 'role_id' => Request::get('role_id'),
                 'name' => Request::get('name'),
                 'username' => Request::get('username'),
@@ -71,8 +64,7 @@ class ProfilesController extends Controller
                 'password' => Hash::make(Request::get('password')),
                 'updated_by' => Auth::user()->id,
             ]);
-        }
-
-        return redirect()->route('home')->with('success', __('general.Record_Updated'));
+            return redirect()->route('home')->with('success', __('general.Record_Updated'));
+        }        
     }
 }

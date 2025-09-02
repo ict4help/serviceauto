@@ -11,7 +11,7 @@
             <a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill float-end"></a>
         </div><hr>
 
-    <form enctype="multipart/form-data" method="POST" action="{{ route('profile.update', $profile->id) }}">
+    <form enctype="multipart/form-data" method="POST" action="{{ route('profile.update') }}">
     @csrf
     @method('PUT')
         

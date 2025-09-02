@@ -6,26 +6,19 @@
         use Illuminate\Support\Facades\Schema;
         use Illuminate\Support\Facades\DB;
 
-        $sitename = null;
-        $classcontainer = null;
-        $registerstatus = null;
-
         // Check if the app is installed before touching the DB
         if (file_exists(storage_path('installed.lock'))) {
-            try {
-                if (Schema::hasTable('settings')) {
-                    $sitename = DB::table('settings')->orderBy('id', 'desc')->value('sitename');
-                    $showlinks = DB::table('settings')->orderBy('id', 'desc')->value('show_link');
-                    $classcontainer = DB::table('settings')->orderBy('id', 'desc')->value('classcontainer');
-                    $registerstatus = DB::table('settings')->orderBy('id', 'desc')->value('registerstatus');
-                }
-            } catch (\Exception $e) {
-                // Optional: log the error or handle silently
-                $sitename = null;
-                $showlinks = null;
-                $classcontainer = null;
-                $registerstatus = null;
+            if (Schema::hasTable('settings')) {
+                $sitename = DB::table('settings')->orderBy('id', 'desc')->value('sitename');
+                $showlinks = DB::table('settings')->orderBy('id', 'desc')->value('show_link');
+                $classcontainer = DB::table('settings')->orderBy('id', 'desc')->value('classcontainer');
+                $registerstatus = DB::table('settings')->orderBy('id', 'desc')->value('registerstatus');
             }
+        }else{
+            $sitename = null;
+            $showlinks = null;
+            $classcontainer = null;
+            $registerstatus = null;
         }
     @endphp
 
@@ -63,12 +56,17 @@
 
         <!-- <main class="py-4"> -->
         <main>
-            <div class="row">
+            <div class="row mb-4">
                 <div class="mt-3">
                     <div style="margin-left: 90px;">
                         @include('partials.messages')
                     </div>
                     @yield('content')
+                </div>
+            </div>
+            <div class="container">
+                <div class="footer"><hr>
+                    <a class="float-end" href="{{ url('/') }}">© {{date('Y')}} {{ $sitename }}. {{ __('general.AllRightReserved') }}</a>
                 </div>
             </div>
         </main>

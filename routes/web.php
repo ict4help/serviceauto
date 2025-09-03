@@ -182,7 +182,8 @@ Route::middleware(['auth'])->group(function () {
     })->middleware(['auth', 'verified'])->name('viewclear');
     Route::post('composer-dump-autoload', function () {
         if (Auth::user()->role_id == 'Admin') {
-            shell_exec('php artisan dump-autoload');
+            // shell_exec('php artisan dump-autoload');
+            shell_exec('composer dump-autoload');
             return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
             return redirect()->back()->with('error', __('general.This_command_Is_Prohibited'));

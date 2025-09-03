@@ -6,7 +6,7 @@
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 
-    <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-tools"></i> {{ __('general.Labour_Hours')}}</b>
+    <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-tools"></i> {{ __('general.Labour_Hours')}} | {{ __('general.This_Month')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
     </div><hr>
 

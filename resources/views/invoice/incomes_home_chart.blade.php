@@ -32,7 +32,7 @@
     var ctxIncomes = document.getElementById('incomesChart').getContext('2d');
 
     var incomesChart = new Chart(ctxIncomes, {
-        type: 'bar',
+        type: 'line',
         data: {
             labels: formattedIncomeLabels,
             datasets: [{

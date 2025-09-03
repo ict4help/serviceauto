@@ -50,6 +50,7 @@ return [
     'Home_Logged_User' => 'Esti autentificat ca utilizator! Un administrator iti va schimba rolul cat mai curand posibil, dupa aceea poti urmari rezervarile!',
     'Readme' => 'Citeste',
     'AllRightReserved' => 'Toate drepturile rezervate',
+    'This_Month' => 'Luna curenta',
 
     //General
     'Admin' => 'Admin',

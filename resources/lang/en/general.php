@@ -50,6 +50,7 @@ return [
     'Home_Logged_User' => 'You are logged as User! An Admin will change your Role asap, then you can follow your appointments!',
     'Readme' => 'Readme',
     'AllRightReserved' => 'All rights reserved',
+    'This_Month' => 'This Month',
 
     //General
     'Admin' => 'Admin',

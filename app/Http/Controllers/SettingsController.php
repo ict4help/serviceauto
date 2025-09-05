@@ -29,6 +29,95 @@ class SettingsController extends Controller
         // ... for know we control the access in routes with middleware but can be used on each controller too
     }
 
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+        $ids = DB::table('settings')->max('id');
+        
+        return redirect()->route('setting.edit', [$ids]);
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+        $setting = Setting::findOrFail($id);
+
+        $users = User::all();
+        $userscount = User::count();
+        $vehicles = Vehicle::all();
+        $vehiclescount = Vehicle::count();
+        $companies = Company::all();
+        $companiescount = Company::count();
+        $itemscount = Item::count();
+        $vendors = User::where('status', 'Active')->role('Vendor')->orderBy('name', 'desc')->get();
+        $vendorscount = User::where('status', 'Active')->role('Vendor')->orderBy('name', 'desc')->COUNT();
+        $timezones = Timezone::all();
+        $appversion = Setting::value('appversion');
+
+        $updateLogFile = storage_path('logs/update.log');        
+
+        if (!file_exists($updateLogFile)) {
+            $updatelogs = ['N/A'];
+        } else {
+            // Read last 100 lines for performance
+            $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
+        }
+
+        $logFile = storage_path('logs/laravel.log');
+        $linesToShow = 100; // number of last lines to display
+
+        if (!File::exists($logFile)) {
+            $logs = 'No logs found.';
+        } else {
+            // Read all lines
+            $lines = file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+            if (empty($lines)) {
+                $logs = 'No logs found.';
+            } else {
+                // Get the last $linesToShow lines
+                $lastLines = array_slice($lines, -$linesToShow);
+
+                // Reverse so latest lines are at the top
+                $lastLines = array_reverse($lastLines);
+
+                $logs = implode("\n", $lastLines);
+            }
+        }
+
+        $iconview = DB::table('icons')->value('icon_view');
+        $iconedit = DB::table('icons')->value('icon_edit');
+        $icondelete = DB::table('icons')->value('icon_delete');
+
+        return view('setting.edit', compact('setting', 'users', 'userscount', 'vehicles', 'vehiclescount', 'companies', 'companiescount', 'itemscount', 'vendors', 'vendorscount', 'timezones', 'updatelogs', 'logs', 'appversion', 'iconview', 'iconedit', 'icondelete'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Setting $setting)
+    {
+        //
+        $data = $request::only(['timezone', 'sitename', 'sitepath', 'show_site_logo', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_link', 'license', 'licenseserverpath', 'calendartimegrid', 'cronjobartisancommand', 'classcontainer', 'registerstatus']);
+
+        foreach ($data as $key => $value) {
+            if ($setting->$key != $value) {
+                $setting->$key = $value;
+            }
+        }
+
+        $setting->save();
+
+        return redirect()->back()->with('success', __('general.Record_Updated'));
+    }
+
     public function licenseCheck()
     {
         $result = LicenseHelper::checkLicense();
@@ -311,94 +400,5 @@ class SettingsController extends Controller
         } catch (\Exception $e) {
             abort(404, 'Failed to fetch update file.');
         }
-    }
-
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-        $ids = DB::table('settings')->max('id');
-        
-        return redirect()->route('setting.edit', [$ids]);
-
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-        $setting = Setting::findOrFail($id);
-
-        $users = User::all();
-        $userscount = User::count();
-        $vehicles = Vehicle::all();
-        $vehiclescount = Vehicle::count();
-        $companies = Company::all();
-        $companiescount = Company::count();
-        $itemscount = Item::count();
-        $vendors = User::where('status', 'Active')->role('Vendor')->orderBy('name', 'desc')->get();
-        $vendorscount = User::where('status', 'Active')->role('Vendor')->orderBy('name', 'desc')->COUNT();
-        $timezones = Timezone::all();
-        $appversion = Setting::value('appversion');
-
-        $updateLogFile = storage_path('logs/update.log');        
-
-        if (!file_exists($updateLogFile)) {
-            $updatelogs = ['N/A'];
-        } else {
-            // Read last 100 lines for performance
-            $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
-        }
-
-        $logFile = storage_path('logs/laravel.log');
-        $linesToShow = 100; // number of last lines to display
-
-        if (!File::exists($logFile)) {
-            $logs = 'No logs found.';
-        } else {
-            // Read all lines
-            $lines = file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-            if (empty($lines)) {
-                $logs = 'No logs found.';
-            } else {
-                // Get the last $linesToShow lines
-                $lastLines = array_slice($lines, -$linesToShow);
-
-                // Reverse so latest lines are at the top
-                $lastLines = array_reverse($lastLines);
-
-                $logs = implode("\n", $lastLines);
-            }
-        }
-
-        $iconview = DB::table('icons')->value('icon_view');
-        $iconedit = DB::table('icons')->value('icon_edit');
-        $icondelete = DB::table('icons')->value('icon_delete');
-
-        return view('setting.edit', compact('setting', 'users', 'userscount', 'vehicles', 'vehiclescount', 'companies', 'companiescount', 'itemscount', 'vendors', 'vendorscount', 'timezones', 'updatelogs', 'logs', 'appversion', 'iconview', 'iconedit', 'icondelete'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Setting $setting)
-    {
-        //
-        $data = $request::only(['timezone', 'sitename', 'sitepath', 'show_site_logo', 'show_invoice_note', 'show_company_term', 'show_company_note', 'show_link', 'license', 'licenseserverpath', 'calendartimegrid', 'cronjobartisancommand', 'classcontainer', 'registerstatus']);
-
-        foreach ($data as $key => $value) {
-            if ($setting->$key != $value) {
-                $setting->$key = $value;
-            }
-        }
-
-        $setting->save();
-
-        return redirect()->back()->with('success', __('general.Record_Updated'));
     }
 }

@@ -37,7 +37,7 @@ class RunArtisanCommands extends Command
             \Artisan::call('view:clear');
             \Artisan::call('route:clear');
             shell_exec('composer dump-autoload');
-            Artisan::call('optimize:clear');
+            \Artisan::call('optimize:clear');
             // \Artisan::call('key:generate');
 
             $this->info('Cron executed...');

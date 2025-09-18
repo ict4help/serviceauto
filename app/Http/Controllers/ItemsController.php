@@ -144,6 +144,7 @@ class ItemsController extends Controller
         $code = $item->code . '_copied' . $maxid;
         $serial = $item->serial . '_copied' . $maxid;
         $created_by = auth()->id();
+        $updated_by = auth()->id();
 
         Item::create([
             'name' => $name,
@@ -158,7 +159,7 @@ class ItemsController extends Controller
             'stock_alert' => $item->stock_alert,            
             'status' => $item->status,
             'created_by' => $created_by,
-            'updated_by' => $created_by,
+            'updated_by' => $updated_by,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

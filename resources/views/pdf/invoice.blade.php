@@ -30,10 +30,10 @@
                 $showcompanynote = Setting::orderBy('id', 'asc')->value('show_company_note');
             }
         ?>
-        @php
+        <?php 
             $logoPath = public_path('myfiles/uploads/logo/logo.png');
             $logoData = base64_encode(file_get_contents($logoPath));
-        @endphp 
+        ?> 
 
     </head>
 

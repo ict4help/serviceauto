@@ -1,4 +1,4 @@
-<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="{{ asset('public') }}/favicon.ico" type="image/x-icon">
 
 <link rel="stylesheet" href="{{ url('public/quickadmin/bootstrap-5.2.3-dist/css') }}/bootstrap.min.css"/>
 

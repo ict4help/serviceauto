@@ -349,6 +349,56 @@
         </div>
     </div>
 </div>
+<style>
+    /* Responsive invoice / creditnote tables */
+    @media (max-width: 1080px) {
+        table.display thead {
+            display: none;
+        }
+
+        table.display, 
+        table.display tbody, 
+        table.display tr, 
+        table.display td {
+            display: block;
+            width: 100%;
+        }
+
+        table.display tr {
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        table.display td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table.display td:last-child {
+            border-bottom: none;
+        }
+
+        table.display td::before {
+            content: attr(data-label);
+            font-weight: bold;
+            text-align: left;
+            padding-right: 10px;
+            color: #333;
+        }
+
+        /* Make inputs fit */
+        table.display td input,
+        table.display td select {
+            max-width: 250px;
+        }
+    }
+</style>
 @stop
 
 @section('javascripts')
@@ -395,27 +445,58 @@ $(document).ready(function(){
 
     // Add new rows dynamically
     $('#add').click(function(){  
-        i++;
+    i++;
 
         $('#exampleInvoiceItemAddRow tbody').append(`
             <tr id="row${i}">
-                <th><button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove"><i class="bi bi-x-square"></i></button></th>
-                <th>
+
+                <td data-label="Remove">
+                    <button type="button" name="remove" id="${i}" class="btn btn-danger btn_remove">
+                        <i class="bi bi-x-square"></i>
+                    </button>
+                </td>
+
+                <td data-label="{{ __('general.Item') }}">
                     <select class="form-select item-select" name="item_id[]" aria-label="itemId" required>
                         <option value="" disabled selected>{{ __("general.Select") }}</option>
                         @foreach($items as $item)
                             <option value="{{ $item->id }}">{{ $item->name }}</option>
                         @endforeach
                     </select>
-                </th>
-                <th><input type="text" name="code[]" class="form-control code" readonly></th>
-                <th><input type="text" name="tax_id[]" class="form-control tax_id" readonly></th>
-                <th><input type="text" name="price[]" class="form-control price" readonly></th>
-                <th><input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required></th>
-                <th><input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required></th>
-                <th><input type="text" name="subtotal[]" class="form-control subtotal" readonly></th>
-                <th><input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly></th>
-                <th><input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly></th>
+                </td>
+
+                <td data-label="{{ __('general.Code') }}">
+                    <input type="text" name="code[]" class="form-control code" readonly>
+                </td>
+
+                <td data-label="{{ __('general.Tax') }} %">
+                    <input type="text" name="tax_id[]" class="form-control tax_id" readonly>
+                </td>
+
+                <td data-label="{{ __('general.Price') }}">
+                    <input type="text" name="price[]" class="form-control price" readonly>
+                </td>
+
+                <td data-label="{{ __('general.QTY') }}">
+                    <input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required>
+                </td>
+
+                <td data-label="{{ __('general.Discount') }}">
+                    <input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required>
+                </td>
+
+                <td data-label="{{ __('general.Subtotal') }}">
+                    <input type="text" name="subtotal[]" class="form-control subtotal" readonly>
+                </td>
+
+                <td data-label="{{ __('general.VAT') }}">
+                    <input type="text" name="subtotalvat[]" class="form-control subtotalvat" readonly>
+                </td>
+
+                <td data-label="{{ __('general.Total') }}">
+                    <input type="text" name="subtotalbrut[]" class="form-control subtotalbrut" readonly>
+                </td>
+
             </tr>
         `);
     });

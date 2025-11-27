@@ -35,11 +35,12 @@
 						<li>Credentials to log in - admin@admin.com/admin123456</li>
 						<li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
 						<li><a href="https://serviceautodemo.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li>
-						<li><a href="https://youtu.be/tIaYPyiQZhU" target="_blank">Video Documentation</a></li>
+						<li><a href="https://youtu.be/qePa0kbCxnI" target="_blank">Video Documentation</a></li>
 					</ul>
 					<h4 id="list-item-1">Changelog</h4>
 						<ul>Release application: 2.1.0
-						</ul>
+				        	<li><a href="https://allinsidemarket.eu/serviceauto/" target="_blank">Updates</a></li>
+				        </ul>
 					<h4 id="list-item-2">Installation</h4>
 					<ul>
 						<li>Upload the serviceauto_market.zip and unzip it on your server, then download the composer and install it <a href="https://getcomposer.org/download/" target="_blank" rel="noreferrer">Composer Download</a></li>
@@ -70,16 +71,15 @@
 					<h4 id="list-item-5">License</h4>
 					<ul>There are two types of licenses available:
 						<li><strong>Regular License:</strong></li>
-						<li>For software updates use in a single end product where end user is charged for.</li>
+						<li>For software Updates used in a single end product where end user is charged for an yearly renewal.</li>
 						<li><strong>Support License:</strong></li>
-						<li>For software updates and support use in a single end product where end user is charged for an yearly renewal.</li>
-						<li>
-							<strong>
-								<div class="warning custom-block">
-									<p class="custom-block-title">Warning</p>
-								</div>
-							</strong>
-						One license is valid for one client or end user (personal or company). If you intend to redistribute the software, you must purchase the application and install it on Premise Server. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
+						<li>For Updates & Support used in a single end product where end user is charged for an yearly renewal.</li>
+						<strong>
+							<div class="warning custom-block">
+								<p class="custom-block-title">Warning</p>
+							</div>
+						</strong>
+						One license is valid for one client or end user (personal or company). If you intend to use it for multiple clients or end users (personal or company), you must purchase additional licenses. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li>
 					</ul>
 					<h4 id="list-item-6">Site & DB & Email Configuration</h4>
 					<ul>Update the .env file with the App name, Timezone data

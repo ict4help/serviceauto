@@ -10,56 +10,94 @@
         <b><i class="bi bi-person-lines-fill"></i> {{ __('general.Description')}}</b>
     </div><hr>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <div class="container p-4">
         <div class="row gx-5">
             <div class="col">
-                <strong>Manage appointments, vehicles, services, expenses and monitor them in real time with our intuitive application.</strong>
-                <ul><li>Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0</li><li>Full Source Code Included</li><li>Credentials to log in - admin@admin.com/admin123456</li><li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a></li></li><li><a href="https://serviceautodemo.allinsidemarket.eu/documentation" target="_blank">Documentation</a></li><li><a href="https://youtu.be/qePa0kbCxnI" target="_blank">Video Documentation</a></li></ul>
+                <!-- Title -->
+                <h2 class="text-center mb-3" style="font-weight:700; color:#2c3e50;">
+                    <i class="fas fa-car-wrench"></i> Service Auto – Car Service & Workshop Management System
+                </h2>
 
-                <hr>
-
-                <h3>Demo</h3>
-
-                <p>
-                    <a href="{{url('https://serviceautodemo.allinsidemarket.eu')}}" target="_blank">Check our Demo</a>
+                <p class="text-center text-muted mb-4">
+                    A complete solution for managing appointments, vehicles, mechanics, expenses, invoices, and more — built with Laravel 12.
                 </p>
 
-                <h3>Description</h3>
+                <!-- Highlights -->
+                <div class="p-3 mb-4" style="background:#f3f6fa; border-left:4px solid #3498db; border-radius:6px;">
+                    <h4 style="color:#3498db;"><i class="fas fa-star"></i> Key Highlights</h4>
+                    <ul>
+                        <li><strong>Laravel 12</strong>, PHP 8.2.26, MySQL 9.1.0</li>
+                        <li><strong>Full Source Code</strong> included</li>
+                        <li>Admin Demo Credentials: <strong>admin@admin.com / admin123456</strong></li>
+                        <li><a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a> support</li>
+                    </ul>
+                </div>
 
-                <p>
-                    <!-- <a href="{{url('description')}}" target="_blank">Check our Description</a> -->
-                    <a href="{{url('https://serviceautodemo.allinsidemarket.eu/description')}}" target="_blank">Check our Description</a>
-                </p>
+                <!-- Demo -->
+                <div class="p-3 mb-4" style="background:#ecf9f1; border-left:4px solid #27ae60; border-radius:6px;">
+                    <h4 style="color:#27ae60;"><i class="fas fa-globe"></i> Live Demo</h4>
+                    <p>Experience the application before purchasing:</p>
+                    <a href="https://serviceautodemo.allinsidemarket.eu" class="btn btn-success" target="_blank">
+                        <i class="fas fa-eye"></i> Open Demo
+                    </a>
+                </div>
 
-                <h3>Features</h3>
-                <hr>
-                <ul>
-                    <li><strong>Home</strong> – Provides an overview of your cars, expenses... in a user-friendly interface.</li>
-                    <li><strong>Settings</strong> – Allows admin to customize system preferences.</li>
-                    <li><strong>Appointments</strong> – Manage service appointments.</li>
-                    <li><strong>Services</strong> – Manage your car services.</li>
-                    <li><strong>Vehicle</strong> – Manage your car.</li>
-                    <li><strong>Company</strong> – Provide details of your company.</li>
-                    <li><strong>Mechanics</strong> – Manage your company mechanics.</li>
-                    <li><strong>Clients</strong> – Manage the clients.</li>
-                    <li><strong>Vendor</strong> – Manage the vendors.</li>
-                    <li><strong>Users</strong> – Manage the users.</li>
-                    <li><strong>UsersAction</strong> – Overview of user activity.</li>
-                    <li><strong>Invoices</strong> – Manage the invoices.</li>
-                    <li><strong>Items</strong> – Manage the items.</li>
-                    <li><strong>License</strong> – Manage the license app.</li>
-                    <li><strong>Update</strong> – Manage the app updates.</li>
-                    <li><strong>Cron Job</strong> – Setup a Cron Job to cleanup logs and execute app commands (Cache, Language, Cockie, View, Route clear and Dump-Autoload.</li>
-                </ul>
+                <!-- Features -->
+                <div class="p-3 mb-4" style="background:#fdf6ec; border-left:4px solid #e67e22; border-radius:6px;">
+                    <h4 style="color:#e67e22;"><i class="fas fa-list-check"></i> System Features</h4>
 
-                <hr>
+                    <ul>
+                        <li><i class="fas fa-home text-primary"></i> <strong>Dashboard</strong> – Real-time insight into vehicles, appointments, expenses, and key performance stats.</li>
+                        <li><i class="fas fa-calendar-check text-success"></i> <strong>Appointments</strong> – Schedule, organize, and track service bookings efficiently.</li>
+                        <li><i class="fas fa-tools text-info"></i> <strong>Services</strong> – Define and customize the service types your workshop provides.</li>
+                        <li><i class="fas fa-car text-danger"></i> <strong>Vehicles</strong> – Add customer vehicles and access their complete service history anytime.</li>
+                        <li><i class="fas fa-building text-warning"></i> <strong>Company</strong> – Set up business information, branding, and system preferences.</li>
+                        <li><i class="fas fa-user-gear text-primary"></i> <strong>Mechanics</strong> – Add staff members and assign them to specific tasks or services.</li>
+                        <li><i class="fas fa-users text-success"></i> <strong>Clients</strong> – Store customer details and review all related services and invoices.</li>
+                        <li><i class="fas fa-truck-field text-info"></i> <strong>Vendors</strong> – Keep track of suppliers, purchase sources, and external partners.</li>
+                        <li><i class="fas fa-user-shield text-danger"></i> <strong>Users & Roles</strong> – Create system users, assign roles, and control permissions with precision.</li>
+                        <li><i class="fas fa-clock-rotate-left text-warning"></i> <strong>User Activity</strong> – Review a complete activity log for transparency and security.</li>
+                        <li><i class="fas fa-file-invoice-dollar text-primary"></i> <strong>Invoices</strong> – Generate clean, professional invoices and export them instantly.</li>
+                        <li><i class="fas fa-boxes-stacked text-success"></i> <strong>Items</strong> – Organize workshop items, track usage, and monitor stock levels.</li>
+                        <li><i class="fas fa-key text-info"></i> <strong>License Module</strong> – Secure your application using built-in license validation.</li>
+                        <li><i class="fas fa-sync text-danger"></i> <strong>Update Module</strong> – Deploy updates and patches quickly through the integrated updater.</li>
+                        <li><i class="fas fa-clock text-warning"></i> <strong>Cron Jobs</strong> – Automate routine tasks like log cleanup, cache refresh, and system maintenance.</li>
+                    </ul>
+                </div>
 
-                <h3><strong data-start="75" data-end="95">Important Notice</strong></h3><p data-start="99" data-end="545">✔ We highly recommend reviewing the demo before completing your purchase.<br data-start="172" data-end="175">✔ Due to the nature of digital products, refunds are not possible after download.<br data-start="256" data-end="259">✔ Need assistance? Contact us at <strong data-start="292" data-end="351"><a data-start="294" data-end="349" rel="noopener">https://helpdesk.allinsidemarket.eu</a></strong> with your license key.<br data-start="375" data-end="378">✔ Support inquiries may take up to <strong data-start="493" data-end="505">48 hours</strong> due time zone differences.</p>
+                <div class="p-3 mb-4" style="background:#eef5ff; border-left:4px solid #2980b9; border-radius:6px;">
+                    <h4 style="color:#2980b9;"><i class="fas fa-server"></i> Server Requirements</h4>
 
-                <p>Please check our video on <a href="https://youtu.be/qePa0kbCxnI" target="_blank">YOUTUBE</a></p>
-                <p>Check the <a href="https://serviceautodemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
-                <p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
-                <p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://buymeacoffee.com/allinside/extras" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+                    <ul>
+                        <li><i class="fas fa-check-circle text-primary"></i> PHP <strong>&gt;= 8.2.0</strong></li>
+                        <li><i class="fas fa-check-circle text-primary"></i> cURL PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> OpenSSL PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> ZIP PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> PDO PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> XML PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> JSON PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> DOM PHP Extension</li>
+                        <li><i class="fas fa-check-circle text-primary"></i> Mbstring PHP Extension</li>
+                    </ul>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="p-3 mb-4" style="background:#f8e9ec; border-left:4px solid #c0392b; border-radius:6px;">
+                    <h4 style="color:#c0392b;"><i class="fas fa-triangle-exclamation"></i> Important Notice</h4>
+                    <ul>
+                        <li>Please check the demo before purchasing.</li>
+                        <li>No refunds available after downloading the script.</li>
+                        <li>Support available at <strong>https://helpdesk.allinsidemarket.eu</strong> (license key required).</li>
+                        <li>Response time can be up to 48 hours depending on timezone.</li>
+                    </ul>
+                </div>
+
+                <!-- Footer -->
+                <div class="text-center mt-4 mb-3">
+                    <p>Created by <strong>Allinside Market Codes</strong></p>
+                    <p>If you like this project, you can support us by buying a coffee ☕</p>
+                </div>
             </div>
         </div>
     </div>

@@ -76,7 +76,7 @@
                             @endauth
                             @if($showlinks == 'YES')
                             <a class="dropdown-item" href="{{url('/description')}}">{{ __('general.Description') }}</a>
-                            <a class="dropdown-item" href="{{url('/documentation')}}">{{ __('general.Documentation') }}</a><hr>                            
+                            <a class="dropdown-item" href="{{url('/documentation')}}">{{ __('general.Documentation') }}</a><hr>
                             @else
                             @endif
                             <a class="dropdown-item" href="{{ route('logout') }}"

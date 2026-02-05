@@ -19,6 +19,13 @@ class User extends Authenticatable
     const ROLE_VENDOR = 'Vendor';
     const ROLE_BASIC = 'User';
 
+    public static function boot()
+    {
+        parent::boot();
+
+        User::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function isAdmin()
     {
         return $this->role_id == self::ROLE_ADMIN;

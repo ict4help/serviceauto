@@ -427,4 +427,7 @@ return [
     'Unit' => "Unit",
     'Unit_Of_Measurement' => 'Unit Of Measurement',
 
+    //UserAction
+    'UserAction' => "UserAction",
+
 ];

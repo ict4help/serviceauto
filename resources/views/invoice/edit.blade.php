@@ -478,11 +478,11 @@ $(document).ready(function(){
                 </td>
 
                 <td data-label="{{ __('general.QTY') }}">
-                    <input type="number" step="any" min="0" max="15" name="qty[]" class="form-control qty" required>
+                    <input type="number" step="any" min="0" name="qty[]" class="form-control qty" required>
                 </td>
 
                 <td data-label="{{ __('general.Discount') }}">
-                    <input type="number" step="any" min="0" max="5" value="0" name="discount[]" class="form-control discount" required>
+                    <input type="number" step="any" min="0" value="0" name="discount[]" class="form-control discount" required>
                 </td>
 
                 <td data-label="{{ __('general.Subtotal') }}">

@@ -29,6 +29,7 @@
         <a href="{{route('unitmeasure.index')}}">{{ __('general.UnitsMeasure') }}</a><div class="vr"></div>
         <a href="{{route('invoice.index')}}">{{ __('general.Invoices') }}</a><div class="vr"></div>
         <a href="{{route('invoiceitem.index')}}">{{ __('general.InvoicesItems') }}</a><div class="vr"></div>
+        <a href="{{route('useraction.index')}}">{{ __('general.UserAction') }}</a><div class="vr"></div>
     </div>
 
     <div class="row mt-4">

@@ -154,6 +154,11 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('service', App\Http\Controllers\ServicesController::class);
     Route::get('/labour-hours', [App\Http\Controllers\ServicesController::class, 'labourHoursMechanic'])->name('service.labourhours');
 
+    //UserAction
+    Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
+    Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
+    Route::get('useraction_deleteall', [App\Http\Controllers\UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
+
     //Setting-Commands
     Route::post('cacheclear', function () {
         if (Auth::user()->role_id == 'Admin') {

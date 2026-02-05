@@ -469,4 +469,7 @@ return [
     'Unit' => "Unitate",
     'Unit_Of_Measurement' => "Unitate de masura",
 
+    //UserAction
+    'UserAction' => "UserAction",
+
 ];

@@ -65,7 +65,9 @@ class InstallationsController extends Controller
     public function saveStep1(Request $request)
     {
         $request->validate([
+            'db_connection' => 'required',
             'db_host' => 'required',
+            'db_port' => 'required',
             'db_database' => 'required',
             'db_username' => 'required',
             'db_password' => 'nullable',
@@ -74,12 +76,24 @@ class InstallationsController extends Controller
         $envPath = base_path('.env');
         $envContent = File::get($envPath);
 
+        $envContent = preg_replace('/DB_CONNECTION=.*/', 'DB_CONNECTION=' . $request->db_connection, $envContent);
         $envContent = preg_replace('/DB_HOST=.*/', 'DB_HOST=' . $request->db_host, $envContent);
+        $envContent = preg_replace('/DB_PORT=.*/', 'DB_PORT=' . $request->db_port, $envContent);
         $envContent = preg_replace('/DB_DATABASE=.*/', 'DB_DATABASE=' . $request->db_database, $envContent);
         $envContent = preg_replace('/DB_USERNAME=.*/', 'DB_USERNAME=' . $request->db_username, $envContent);
         $envContent = preg_replace('/DB_PASSWORD=.*/', 'DB_PASSWORD=' . $request->db_password, $envContent);
 
         File::put($envPath, $envContent);
+
+        // Also update runtime config immediately
+        config([
+            'database.connections.mysql.connection' => $request->db_connection,
+            'database.connections.mysql.host' => $request->db_host,
+            'database.connections.mysql.port' => $request->db_port,
+            'database.connections.mysql.database' => $request->db_database,
+            'database.connections.mysql.username' => $request->db_username,
+            'database.connections.mysql.password' => $request->db_password,
+        ]);
 
         Artisan::call('config:clear');
 

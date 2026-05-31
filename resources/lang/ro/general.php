@@ -171,6 +171,7 @@ return [
     'One_Word' => 'Un cuvant, fara spatii!',
     'No_Space' => 'Fara spatii intre cuvinte!',
     'Delete_User_Exist_Not_Allowed' => 'Stergerea utilizatorului nu este permisă deoarece exista înregistrări in sistem cu acesta. Pentru integritatea datelor și acuratetea istorica, va rugam sa setati utilizatorul ca Inactiv.',
+    'Update_Admin_System_Denied' => "Utilizatorul nu poate fi editat!",
 
     //UserAction
     'UserAction' => 'User Activitate',
@@ -183,6 +184,7 @@ return [
     //Appointment
     'Exist_Services' => 'Nu se poate sterge pentru ca exista Service in relatie cu aceasta rezervare. Stergeti intai Service-urile.',
     'Create_Appointment_Info' => 'Dati clic pe o ora din zi din calendar pentru a selecta automat ora programarii. Programările cu fundal negru sunt Inactive - Au deja Servicii aferente.',
+    'Active_Appointment_Info' => 'Exista programari active care trebuie inregistrate ca Serviciu.',
     'Date' => 'Data',
     'Time' => 'Ora',
 
@@ -404,6 +406,7 @@ return [
     //Service
     'Labour_Hours' => 'Ore lucrate',
     'No_Appointments' => 'Nu exista Rezervari...',
+    'Active_Service_Info' => 'Exista Servicii active care trebuie inregistrate ca Facturi.',
 
     //Tax
     'VAT' => 'TVA',
@@ -461,6 +464,7 @@ return [
     'Check_Status_Total_Paid' => 'Valoarea platita este mai mare decat totalul',
     'You_Own_Money' => 'Factura este pe plus',
     'No_Services' => 'Nu exista Servicii...',
+    'Unpaid_Invoice_Info' => 'Exista Facturi neplatite.',
 
     //InvoiceItem
     'InvoiceItem' => 'Facturi Produse',

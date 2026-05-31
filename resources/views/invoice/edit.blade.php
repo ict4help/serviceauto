@@ -324,14 +324,14 @@
                         </div>
                     </div>
                 </div>
+                <div class="row p-1">
+                    <input type="submit" class="btn btn-sm btn-success col-md-6" name="submit" value="{{ __('general.Submit') }}">
+                    <a href="{{ route('invoice.index') }}" class="btn btn-sm btn-danger col-md-6">{{ __('general.Cancel') }}</a>
+                </div>
             </div>
-                    <div class="row">
-                <input type="submit" class="btn btn-sm btn-success col-md-6" name="submit" value="{{ __('general.Submit') }}">
-                <a href="{{ route('invoice.index') }}" class="btn btn-sm btn-danger col-md-6">{{ __('general.Cancel') }}</a>
-            </div>
+            
         </div>
-        </div>
-    </div>    
+    </div>
 
     </form><br>
 

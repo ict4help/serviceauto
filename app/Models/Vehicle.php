@@ -17,6 +17,11 @@ class Vehicle extends Model
         Vehicle::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('client_id', auth()->user()->id);
+    }
+
     public function clientName()
     {
         return $this->belongsTo(User::class, 'client_id');

@@ -78,14 +78,14 @@ use Carbon\Carbon as Carbon;
                             <td>{!! $invoice->invoiceUpdatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('invoice.show',[$invoice->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
-                                    <a href="{{ route('invoice.edit',[$invoice->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('invoice.show',[$invoice->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></a>
+                                    <a href="{{ route('invoice.edit',[$invoice->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></a>
                                     <a href="{{ route('invoice.generatePDF',[$invoice->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Export')}}" target="_blank"><i class="bi bi-filetype-pdf"></i></a>
                                     <a href="{{ route('invoice.cloneInvoice',[$invoice->id]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Clone')}}" onclick="return confirm('{{__('general.Clone_Confirm')}}');"><i class="bi bi-copy"></i></a>
                                     <form method="POST" action="{{ route('invoice.destroy',[$invoice->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Delete"><div class="{{ $icondelete }}"></div></img></button> 
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Delete"><div class="{{ $icondelete }}"></div></button> 
                                     </form>
                                 </div>
                             </td>

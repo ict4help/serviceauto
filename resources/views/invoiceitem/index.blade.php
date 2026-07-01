@@ -47,7 +47,7 @@
                             <td>{!! $invoiceitem->invoiceItemUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('invoiceitem.show',[$invoiceitem->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="View"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('invoiceitem.show',[$invoiceitem->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="View"><div class="{{ $iconview }}"></div></a>
                                 </div>
                             </td>
                         </tr>                                            

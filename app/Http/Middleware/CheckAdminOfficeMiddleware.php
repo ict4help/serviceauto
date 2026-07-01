@@ -18,13 +18,13 @@ class CheckAdminOfficeMiddleware
     {
         $user = Auth::user();
 
-        // Allow access to /home or other public routes
+        // Allow public home routes
         if ($request->is('home')) {
             return $next($request);
         }
 
         // Adjust logic depending on how your roles work
-        if (!$user || (!$user->isAdmin() && !$user->isOffice())) {
+        if (!$user || !($user->isAdmin() || $user->isOffice())) {
             return redirect('/home')->with('error', __('general.Forbiden_access'));
         }
 

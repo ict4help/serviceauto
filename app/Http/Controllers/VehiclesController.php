@@ -32,7 +32,7 @@ class VehiclesController extends Controller
         if (Auth::user()->isAdmin() OR Auth::user()->isOffice()) {
             $vehicles = Vehicle::all();
         }elseif (Auth::user()->isClient()){
-            $vehicles = Vehicle::with('clientName.userName')->whereHas('clientName.userName', function ($query) {$query->where('id', Auth::id());})->get();
+            $vehicles = Vehicle::mine()->get();
         }else{
             return redirect('/home')->with('error', __('general.Forbiden_access'));
         }
@@ -84,7 +84,7 @@ class VehiclesController extends Controller
     public function show(string $id)
     {
         //
-        $vehicle = Vehicle::findOrFail($id);
+        $vehicle = Vehicle::mine()->findOrFail($id);
         $clients = User::role('Client')->active()->orderBy('name', 'desc')->get();
 
         return view('vehicle.show', compact('vehicle', 'clients'));
@@ -96,7 +96,7 @@ class VehiclesController extends Controller
     public function edit(string $id)
     {
         //
-        $vehicle = Vehicle::findOrFail($id);
+        $vehicle = Vehicle::mine()->findOrFail($id);
         $clients = User::role('Client')->active()->orderBy('name', 'desc')->get();
 
         return view('vehicle.edit', compact('vehicle', 'clients'));
@@ -132,7 +132,7 @@ class VehiclesController extends Controller
     {
         //
         $vehicle = Vehicle::findOrFail($id);
-        $checkappointments = Appointment::where('mechanic_id', $id)->count();
+        $checkappointments = Appointment::where('vehicle_id', $id)->count();
         //dd($checkappointments);
 
         if (Auth::user()->isAdmin() OR Auth::user()->isOffice() OR $vehicle->created_by == Auth::user()->id) {

@@ -40,7 +40,14 @@
                         <tr data-entry-id="{{ $service->id }}">
                             <td>{{ $service->id }}</td>
                             @if($service->serviceInvoice?->id)
-                            <td><a href="{{ route('invoice.show',[$service->serviceInvoice->id]) }}" class="text-muted">({{$service->serviceInvoice?->id}}) - {{ $service->serviceInvoice?->id ? __('general.YES') : __('general.NO') }}</a></td>
+                                @if(Auth::user()->isAdmin() OR Auth::user()->isOffice())
+                                    <td><a href="{{ route('invoice.show',[$service->serviceInvoice->id]) }}" class="text-muted">({{$service->serviceInvoice?->id}}) - {{ $service->serviceInvoice?->id ? __('general.YES') : __('general.NO') }}</a></td>
+                                @elseif(Auth::user()->isClient())
+                                    <td>
+                                        <a href="{{ route('invoice.generatePDF',[$service->serviceInvoice->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Export')}}" target="_blank"><i class="bi bi-filetype-pdf"></i></a>
+                                    </td>
+                                @else
+                                @endif
                             @else
                             <td class="text-muted">{{ $service->serviceInvoice?->id ? __('general.YES') : __('general.NO') }}</a></td>
                             @endif                                
@@ -55,14 +62,22 @@
                             <td>{!! $service->updatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('service.show',[$service->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('service.show',[$service->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></a>
                                     @if(Auth::user()->isAdmin() OR Auth::user()->isOffice())
-                                    <a href="{{ route('service.edit',[$service->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></img></a>
+                                    <a href="{{ route('service.edit',[$service->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></a>                                    
                                     <form method="POST" action="{{ route('service.destroy',[$service->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}" type="submit"><div class="{{ $icondelete }}"></div></button>
                                     </form>
+                                    @else
+                                    @endif
+                                    @if($service->serviceInvoice?->id)
+                                        @if(Auth::user()->isAdmin() OR Auth::user()->isOffice())
+                                            <a href="{{ route('invoice.generatePDF',[$service->serviceInvoice->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Export')}}" target="_blank"><i class="bi bi-filetype-pdf"></i></a>
+                                        @elseif(Auth::user()->isClient())                                            
+                                        @else
+                                        @endif
                                     @else
                                     @endif
                                 </div>

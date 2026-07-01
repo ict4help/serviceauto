@@ -39,7 +39,7 @@
 
     <body>
 
-        @if (Auth::user()->isAdmin() OR Auth::user()->isOffice())
+        @if (Auth::user()->isAdmin() OR Auth::user()->isOffice() OR $clients->id == auth()->id())
 
         <title>{{ __('general.Invoice') }} | {{ __('general.Item') }}</title>
 

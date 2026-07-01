@@ -41,7 +41,7 @@ return [
     'Remember_Me' => "Tine-ma minte",
     'Forgot_Your_Password?' => "Ai uitat parola?",
     'Send_Password_Reset_Link' => "Trimite link-ul de resetare a parolei",
-    'Forbiden_access' => "Acces interzis pe această pagina. Va rugam sa contactati Admin!",
+    'Forbiden_access' => "Acces interzis pe aceasta pagina. Va rugam sa contactati Admin!",
     'Verification_link_sent' => "Un nou link de verificare a fost trimis la adresa ta de e-mail!",
     'Check_Verification_Link' => "Inainte de a continua, va rugam sa verificati e-mailul pentru un link de verificare.",
     'Did_Not_Receive_Email' => "Daca nu ati primit e-mailul",
@@ -136,8 +136,8 @@ return [
     'Labour_Last_Six_Months' => 'Ore lucrate in ultimele 6 luni',
     'Services_Last_Six_Months' => 'Servicii in ultimele 6 luni',
     'Total_Income' => 'Venit Total',
-    'Download_PNG' => 'Descarcă PNG',
-    'Download_PDF' => 'Descarcă PDF',
+    'Download_PNG' => 'Descarca PNG',
+    'Download_PDF' => 'Descarca PDF',
     'Download' => 'Descarca',
 
     //Menu
@@ -170,7 +170,7 @@ return [
     'Username' => "Nume scurt",
     'One_Word' => 'Un cuvant, fara spatii!',
     'No_Space' => 'Fara spatii intre cuvinte!',
-    'Delete_User_Exist_Not_Allowed' => 'Stergerea utilizatorului nu este permisă deoarece exista înregistrări in sistem cu acesta. Pentru integritatea datelor și acuratetea istorica, va rugam sa setati utilizatorul ca Inactiv.',
+    'Delete_User_Exist_Not_Allowed' => 'Stergerea utilizatorului nu este permisa deoarece exista înregistrari in sistem cu acesta. Pentru integritatea datelor și acuratetea istorica, va rugam sa setati utilizatorul ca Inactiv.',
     'Update_Admin_System_Denied' => "Utilizatorul nu poate fi editat!",
 
     //UserAction
@@ -195,7 +195,7 @@ return [
     'Year' => "Anul",
     'Plate' => "Numere",
     'VIN' => "VIN",
-    'Exist_Vehicle_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari legate de acest vehicul. Va rugam sa setati vehicolul ca Inactiv.',
+    'Exist_Vehicle_Appointments' => 'Stergerea nu este permisa deoarece sunt înregistrari in programari legate de acest vehicul. Va rugam sa setati vehicolul ca Inactiv.',
 
     //Client
     'Client' => "Client",
@@ -203,7 +203,7 @@ return [
     'Profile' => "Profil",
     'Service' => "Service",
     'Invoice' => "Factura",
-    'Exist_Client_Appointments_Vehicle' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari sau Vehicule legate de acest Client. Va rugam sa setati Clientul ca Inactiv.',
+    'Exist_Client_Appointments_Vehicle' => 'Stergerea nu este permisa deoarece sunt înregistrari in programari sau Vehicule legate de acest Client. Va rugam sa setati Clientul ca Inactiv.',
 
     //Item
     'Item' => "Produs",
@@ -248,8 +248,8 @@ return [
     'Items_Imported_Successfully' => 'Produsele au fost importate cu succes!',
     'Upload_Items' => 'Incarca',
     'Download_Excel_Template' => 'Descarca sablon excel',
-    'Upload_Template_Information' => "Mai întai descarcati sablonul excel și completați randurile cu detaliile articolelor. Pentru coloanele <item_sold_to> si <location_id>, puteti gasi ID-urile în coloana numită ID din meniurile Grupuri si Articole. Campurile <warranty> si <warranty_lifetime> vor fi completatea cu <on> sau lasate goale.Campurile <warranty_expires> va avea data in fornmat <yyyy-mm-dd> iar <item_sold_price> va fi de lungimea a 15 cifre si punct in loc de virgula (ex. 2.5 ron in loc de 2,5)",
-    'Exist_Item_Invoices' => 'Stergerea nu este permisă deoarece sunt înregistrări in FacturiProduse legate de acest Produs. Va rugam sa setati Produsul ca Inactiv.',
+    'Upload_Template_Information' => "Mai întai descarcati sablonul excel și completați randurile cu detaliile articolelor. Pentru coloanele <item_sold_to> si <location_id>, puteti gasi ID-urile în coloana numita ID din meniurile Grupuri si Articole. Campurile <warranty> si <warranty_lifetime> vor fi completatea cu <on> sau lasate goale.Campurile <warranty_expires> va avea data in fornmat <yyyy-mm-dd> iar <item_sold_price> va fi de lungimea a 15 cifre si punct in loc de virgula (ex. 2.5 ron in loc de 2,5)",
+    'Exist_Item_Invoices' => 'Stergerea nu este permisa deoarece sunt înregistrari in FacturiProduse legate de acest Produs. Va rugam sa setati Produsul ca Inactiv.',
 
     //Index Page
     'Status' => "Status",
@@ -320,7 +320,7 @@ return [
     'After' => "Dupa",
     'Terms' => "Termeni",
     'Notes' => "Note",
-    'Exist_Company_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari legate de aceasta companie. Va rugam sa setati compania ca Inactiv.',
+    'Exist_Company_Appointments' => 'Stergerea nu este permisa deoarece sunt înregistrari in programari legate de aceasta companie. Va rugam sa setati compania ca Inactiv.',
 
     //Setting
     'Setting' => "Setari",
@@ -334,7 +334,7 @@ return [
     'Show_Donation' => "Arata butonul de donatie",
     'Google_Analytic_Status' => "Stare Google Analytics",
     'Google_Analytic_Code' => "Codul Google Analytics",
-    'Menu_Show_Stylesheet_Status' => "Afișează meniu",
+    'Menu_Show_Stylesheet_Status' => "Afișeaza meniu",
     'Menu_Stylesheet_Code' => "Codul meniului",
     'Keygenerate_Information' => "Dupa generarea unei noi chei veti fi deconectat(a).",
     'Timezone' => 'Fus orar',
@@ -379,7 +379,7 @@ return [
     'Update_Information' => "Fiecare actualizare lasa o inregistrare in sistem si poate fi vazuta aici. Foloseste Cron Job pentru a sterge automat inregistrarile actualizarilor la o perioada de timp.",
     'Run_Cron_Job_Update_Clear' => 'Stergerea Inregistrarii Actualizarilor',
     'App_Version' => 'Versiune Aplicatie',
-    'Cleanup_Confirm' => "Sigur vrei să rulezi curatarea inregistrarilor si backup-urile?",
+    'Cleanup_Confirm' => "Sigur vrei sa rulezi curatarea inregistrarilor si backup-urile?",
     'Run_Update_Logs_Cleanup' => "Ruleaza toate Cron Job",
     'Server_Path' => 'Adresa Serverului de Licenta',
 
@@ -396,12 +396,12 @@ return [
     //Vendor
     'Vendor' => 'Furnizor',
     'Vendors' => 'Furnizori',
-    'Exist_Vendor_Items' => 'Stergerea nu este permisă deoarece sunt înregistrări in Produse legate de acest Furnizor. Va rugam sa setati Furnizorul ca Inactiv.',
+    'Exist_Vendor_Items' => 'Stergerea nu este permisa deoarece sunt înregistrari in Produse legate de acest Furnizor. Va rugam sa setati Furnizorul ca Inactiv.',
 
     //Mechanic
     'Mechanic' => 'Mecanic',
     'Mechanics' => 'Mecanici',
-    'Exist_Mechanic_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari legate de acest mecanic. Va rugam sa setati mecanicul ca Inactiv.',
+    'Exist_Mechanic_Appointments' => 'Stergerea nu este permisa deoarece sunt înregistrari in programari legate de acest mecanic. Va rugam sa setati mecanicul ca Inactiv.',
 
     //Service
     'Labour_Hours' => 'Ore lucrate',
@@ -449,8 +449,8 @@ return [
     '380_Sales_Invoice' => '380 - Factura de vanzare',
     '381_Cancellation_Invoice_Credit_Note' => '381 - Factura de anulare sau nota de credit',
     '384_Corrected_Invoice' => '384 - Factura corectata',
-    '389_Self_Invoice' => '389 - Facturare automată',
-    '751_Self_Invoice' => '751 - Facturare automată',
+    '389_Self_Invoice' => '389 - Facturare automata',
+    '751_Self_Invoice' => '751 - Facturare automata',
     '3_Invoice_Issue_Date' => '3 - Data emiterii facturii',
     '35_Actual_Delivery_Date' => '35 - Data efectiva de livrare',
     '432_Payment_Date' => '432 - Data platii',

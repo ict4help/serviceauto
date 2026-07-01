@@ -60,15 +60,15 @@
                             <td>{!! $vehicle->updatedUserName['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
-                                    <a href="{{ route('vehicle.show',[$vehicle->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
+                                    <a href="{{ route('vehicle.show',[$vehicle->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></a>
                                     @if(Auth::user()->isAdmin() OR Auth::user()->isOffice())
-                                    <a href="{{ route('vehicle.edit',[$vehicle->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconview }}"></div></img></a>
-                                    <!-- <a href="{{ route('vehicle.edit',[$vehicle->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#{{$vehicle->id}}"><div class="{{ $iconedit }}"></div></img></a> -->
+                                    <a href="{{ route('vehicle.edit',[$vehicle->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><div class="{{ $iconedit }}"></div></a>
+                                    <!-- <a href="{{ route('vehicle.edit',[$vehicle->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#{{$vehicle->id}}"><div class="{{ $iconedit }}"></div></a> -->
                                     <!-- <a href="#" class="btn btn-sm btn-outline-success edit-vehicle-btn" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}" data-id="{{ $vehicle->id }}" data-brand="{{ $vehicle->brand }}" data-model="{{ $vehicle->model }}" data-year="{{ $vehicle->year }}" data-vin="{{ $vehicle->vin }}" data-plate="{{ $vehicle->plate }}" data-status="{{ $vehicle->status }}" data-client="{{ $vehicle->client_id }}" data-route="{{ route('vehicle.update', $vehicle->id) }}" data-bs-toggle="modal" data-bs-target="#editVehicleModal"><div class="{{ $iconedit }}"></div></a> -->
                                     <form method="POST" action="{{ route('vehicle.destroy',[$vehicle->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                     @csrf
                                     @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><div class="{{ $icondelete }}"></div></button>
                                     </form>
                                     @else
                                     @endif

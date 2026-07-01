@@ -17,6 +17,11 @@ class Service extends Model
         Service::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->whereHas('appointmentID', function ($q) {$q->where('client_id', auth()->id());});
+    }
+
     public function serviceInvoice()
     {
         return $this->hasOne(Invoice::class, 'service_id');

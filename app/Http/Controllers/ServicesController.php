@@ -100,7 +100,10 @@ class ServicesController extends Controller
     public function show(string $id)
     {
         //
-        $service = Service::findOrFail($id);
+         $user = Auth::user();
+
+        $service = $user->isAdmin() || $user->isOffice() ? Service::findOrFail($id) : Service::mine()->findOrFail($id);
+        
         $appointments = Appointment::all();
 
         /*if (Auth::user()->isAdmin() OR Auth::user()->isOffice()) {

@@ -188,8 +188,8 @@ class InvoicesController extends Controller
             'updated_by' => Auth::user()->id,
         ]);
 
-        // return redirect()->back()->with('success', 'Invoice created successfully.');
-        return redirect()->route('invoice.index')->with('success', 'Invoice created successfully.');
+        // return redirect()->back()->with('success', __('general.Record_Saved'));
+        return redirect()->route('invoice.index')->with('success', __('general.Record_Saved'));
     }
 
     /**
@@ -198,7 +198,10 @@ class InvoicesController extends Controller
     public function show(string $id)
     {
         //
-        $invoice = Invoice::findOrFail($id);
+        $userAuth = Auth::user();
+
+        $invoice = $userAuth->isAdmin() || $userAuth->isOffice() ? Invoice::findOrFail($id) : Invoice::mine()->findOrFail($id);
+        
         $users = User::active()->orderBy('name', 'desc')->get();
         $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
         $invoiceitems = InvoiceItem::where('invoice_id', $id)->orderBy('id', 'desc')->get();

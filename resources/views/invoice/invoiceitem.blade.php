@@ -1,3 +1,4 @@
+
 <table id="invoiceInvoiceItem" class="display" style="width:100%">
     <thead>
         <tr>
@@ -18,7 +19,7 @@
                     <form method="POST" action="{{ route('invoiceitem.destroy',[$invoiceitem->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                     @csrf
                     @method ('DELETE')
-                        <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}">{{ $invoiceitem->id }}</div></img></button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}">{{ $invoiceitem->id }}</div></button>
                     </form>
                 </th>
                 <th>

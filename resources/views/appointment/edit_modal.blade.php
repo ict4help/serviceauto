@@ -95,7 +95,7 @@
                 <form method="POST" action="{{ route('appointment.destroy',[$appointment->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                     @csrf
                     @method ('DELETE')
-                    <button class="btn btn-sm btn-danger" type="submit"></img>{{ __('general.Delete') }}</button>
+                    <button class="btn btn-sm btn-danger" type="submit">{{ __('general.Delete') }}</button>
                 </form>
             </div>
             <div class="container p-2 ms-2"> 

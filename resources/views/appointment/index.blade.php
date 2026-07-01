@@ -30,11 +30,11 @@
                 <td>{!! $appointment->createdName['name'] ?? ''!!}</td>
                 <td>{!! $appointment->updatedName['name'] ?? ''!!}</td>
                 <td>
-                    <a href="{{ route('appointment.show',[$appointment->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></img></a>
+                    <a href="{{ route('appointment.show',[$appointment->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><div class="{{ $iconview }}"></div></a>
                     <form method="POST" action="{{ route('appointment.destroy',[$appointment->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                     @csrf
                     @method ('DELETE')
-                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
+                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><div class="{{ $icondelete }}"></div></button>
                     </form>
                 </td>
             </tr>

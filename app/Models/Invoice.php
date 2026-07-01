@@ -20,6 +20,11 @@ class Invoice extends Model
         Invoice::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('client_id', auth()->user()->id);
+    }
+
     public function invoiceUserName()
     {
         return $this->belongsTo(User::class, 'created_by');

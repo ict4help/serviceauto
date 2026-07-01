@@ -40,12 +40,12 @@
                         <td>{!! $tax->taxUpdatedUserName['name'] ?? ''!!}</td>
                         <td>
                             <div class="input-group">
-                                <a href="{{ route('tax.show',[$tax->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></img></a>
-                                <a href="{{ route('tax.edit',[$tax->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></img></a>
+                                <a href="{{ route('tax.show',[$tax->id]) }}" class="btn btn-sm btn-outline-info"><div class="{{ $iconview }}"></div></a>
+                                <a href="{{ route('tax.edit',[$tax->id]) }}" class="btn btn-sm btn-outline-success"><div class="{{ $iconedit }}"></div></a>
                                 <form method="POST" action="{{ route('tax.destroy',[$tax->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                                 @csrf
                                 @method ('DELETE')
-                                <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></img></button>
+                                <button class="btn btn-sm btn-outline-danger" type="submit"><div class="{{ $icondelete }}"></div></button>
                                 </form>
                             </div>
                         </td>

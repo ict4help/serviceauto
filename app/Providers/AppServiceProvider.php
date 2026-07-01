@@ -44,7 +44,7 @@ class AppServiceProvider extends ServiceProvider
 
                     $appSetting = Setting::first();
                     $timezone = $appSetting?->timezone;                    
-                    $countAppointmentsActive = Appointment::where('status', 'Inactive')->count();
+                    $countAppointmentsActive = Appointment::where('status', 'Active')->count();
                     $countServicesActive = Service::where('status', 'Active')->count();
                     $countInvoicesUnpaid = Invoice::where('status', 'Unpaid')->count();
                 }

@@ -47,7 +47,7 @@ return [
     'Did_Not_Receive_Email' => "Daca nu ati primit e-mailul",
     'Click_Here_To_Request_Another' => "faceti clic aici pentru a solicita altul",
     'Home_Welcome_Logged_User' => 'Bine ati venit pe site!',
-    'Home_Logged_User' => 'Esti autentificat ca utilizator! Un administrator iti va schimba rolul cat mai curand posibil, dupa aceea poti urmari rezervarile!',
+    'Home_Logged_User' => 'Esti autentificat ca utilizator! Un administrator iti va schimba rolul cat mai curand posibil, dupa aceea poti urmari programarile!',
     'Readme' => 'Citeste',
     'AllRightReserved' => 'Toate drepturile rezervate',
     'This_Month' => 'Luna curenta',
@@ -142,7 +142,7 @@ return [
 
     //Menu
     'Clients' => "Clienti",
-    'Appointments' => "Rezervari",
+    'Appointments' => "Programari",
     'Dashboard' => "Dashboard",
     'Appointment' => "Rezervare",
     'Items' => "Produse",
@@ -183,7 +183,7 @@ return [
 
     //Appointment
     'Exist_Services' => 'Nu se poate sterge pentru ca exista Service in relatie cu aceasta rezervare. Stergeti intai Service-urile.',
-    'Create_Appointment_Info' => 'Dati clic pe o ora din zi din calendar pentru a selecta automat ora programarii. Programările cu fundal negru sunt Inactive - Au deja Servicii aferente.',
+    'Create_Appointment_Info' => 'Dati clic pe o ora din zi din calendar pentru a selecta automat ora programarii. Programarile cu fundal negru sunt Inactive - Au deja Servicii aferente.',
     'Active_Appointment_Info' => 'Exista programari active care trebuie inregistrate ca Serviciu.',
     'Date' => 'Data',
     'Time' => 'Ora',
@@ -195,15 +195,15 @@ return [
     'Year' => "Anul",
     'Plate' => "Numere",
     'VIN' => "VIN",
-    'Exist_Vehicle_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in Rezervari legate de acest vehicul. Va rugam sa setati vehicolul ca Inactiv.',
+    'Exist_Vehicle_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari legate de acest vehicul. Va rugam sa setati vehicolul ca Inactiv.',
 
     //Client
     'Client' => "Client",
-    'Appointment' => "Rezervari",
+    'Appointment' => "Programare",
     'Profile' => "Profil",
     'Service' => "Service",
     'Invoice' => "Factura",
-    'Exist_Client_Appointments_Vehicle' => 'Stergerea nu este permisă deoarece sunt înregistrări in Rezervari sau Vehicule legate de acest Client. Va rugam sa setati Clientul ca Inactiv.',
+    'Exist_Client_Appointments_Vehicle' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari sau Vehicule legate de acest Client. Va rugam sa setati Clientul ca Inactiv.',
 
     //Item
     'Item' => "Produs",
@@ -320,7 +320,7 @@ return [
     'After' => "Dupa",
     'Terms' => "Termeni",
     'Notes' => "Note",
-    'Exist_Company_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in Rezervari legate de aceasta companie. Va rugam sa setati compania ca Inactiv.',
+    'Exist_Company_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari legate de aceasta companie. Va rugam sa setati compania ca Inactiv.',
 
     //Setting
     'Setting' => "Setari",
@@ -352,7 +352,7 @@ return [
     'Show_Links' => 'Arata Documentatia, Descrierea... in Meniu',
     'Calendar' => 'Calendar',
     'Show_Calendar_Grid' => 'Modul de afisare a calendarului',
-    'Show_Calendar_Grid_Info' => 'Arata modul de afisare al calendarului in pagina de rezervari (Luna, Saptamana, Zi)',
+    'Show_Calendar_Grid_Info' => 'Arata modul de afisare al calendarului in pagina de programari (Luna, Saptamana, Zi)',
     'dayGridMonth' => 'Luna',
     'timeGridWeek' => 'Saptamana',
     'timeGridDay' => 'Zi',
@@ -401,11 +401,11 @@ return [
     //Mechanic
     'Mechanic' => 'Mecanic',
     'Mechanics' => 'Mecanici',
-    'Exist_Mechanic_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in Rezervari legate de acest mecanic. Va rugam sa setati mecanicul ca Inactiv.',
+    'Exist_Mechanic_Appointments' => 'Stergerea nu este permisă deoarece sunt înregistrări in programari legate de acest mecanic. Va rugam sa setati mecanicul ca Inactiv.',
 
     //Service
     'Labour_Hours' => 'Ore lucrate',
-    'No_Appointments' => 'Nu exista Rezervari...',
+    'No_Appointments' => 'Nu exista programari...',
     'Active_Service_Info' => 'Exista Servicii active care trebuie inregistrate ca Facturi.',
 
     //Tax

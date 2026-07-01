@@ -171,6 +171,7 @@ return [
     'One_Word' => 'Please enter only one word!',
     'No_Space' => 'No space between words!',
     'Delete_User_Exist_Not_Allowed' => 'Delete User is Not Allowed since are records in the sistem related to this user. For data integrity and historical accuracy, please make the user Inactive.',
+    'Update_Admin_System_Denied' => "The user cannot be edited!",
 
     //UserAction
     'UserAction' => 'UserAction',
@@ -183,6 +184,7 @@ return [
     //Appointment
     'Exist_Services' => 'Cannot be deleted since Service exist. Please, delete first all the related Services.',
     'Create_Appointment_Info' => 'Click on a hour of the day in calendar to automatically select the time of the Appointment. The appointments in black background are Inactive - They already have Services related.',
+    'Active_Appointment_Info' => 'There are active Appointments that need to be registered as a Service.',
     'Date' => 'Date',
     'Time' => 'Time',
 
@@ -362,6 +364,7 @@ return [
     //Service
     'Labour_Hours' => 'Labour Hours',
     'No_Appointments' => 'There are no Apppointments...',
+    'Active_Service_Info' => 'There are active Services that need to be registered as a Invoice.',
 
     //Tax
     'VAT' => 'VAT',
@@ -419,6 +422,7 @@ return [
     'Check_Status_Total_Paid' => 'The Paid is bigger than Total',
     'You_Own_Money' => 'You Own Money',
     'No_Services' => 'There are no Services...',
+    'Unpaid_Invoice_Info' => 'There are Unpaid Invoices.',
 
     //InvoiceItem
     'InvoiceItem' => 'Invoice Item',

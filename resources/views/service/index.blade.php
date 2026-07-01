@@ -46,7 +46,11 @@
                             @endif                                
                             <td>({{ $service->appointment_id }}) - {{ $service->appointmentID->clientName->name ?? 'N/A' }} - {{ $service->appointmentID->vehicleName->plate ?? 'N/A' }} - {{ $service->appointmentID->mechanicName->name ?? 'N/A' }} - {{ $service->appointmentID->appointment_date ?? 'N/A' }} {{ $service->appointmentID->appointment_time ?? 'N/A' }}</td>
                             <td>{{ $service->labour_hours }}</td>
-                            <td>{{ __('general.' . $service->status) }}</td>                            
+                            @if($service->status == 'Active')
+                            <td class="bg-warning">{{ __('general.' . $service->status) }}</td>
+                            @else
+                            <td>{{ __('general.' . $service->status) }}</td>
+                            @endif
                             <td>{!! $service->createdUserName['name'] ?? ''!!}</td>
                             <td>{!! $service->updatedUserName['name'] ?? ''!!}</td>
                             <td>

@@ -75,11 +75,15 @@ class UserActionsController extends Controller
     public function DeleteAll()
     {
         //
-        if (Auth::user()->role_id == '1') {
+        if (Auth::user()->isAdmin()) {
             DB::table('user_actions')->delete();
+
             return redirect()->back()->with('success', __('Records Deleted'));
+
         }else{        
+
             return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));
+
         }
     }
 
@@ -101,7 +105,8 @@ class UserActionsController extends Controller
             
         }else{
             
-            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));            
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not Admin!')); 
+                       
         }
         
     }

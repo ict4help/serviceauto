@@ -115,9 +115,16 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        // Avoid autofill the password in the input - autocomplete="new-password" gets ignored on modal
-        if (Request::filled('password')) {
-            $user->password = Hash::make($request->input('password'));
+        if ($user->username == 'admin' AND $user->role_id == 'Admin') {
+
+            return redirect()->back()->with('error', __('general.Update_Admin_System_Denied'));
+
+        }else{
+
+            // Avoid autofill the password in the input - autocomplete="new-password" gets ignored on modal
+            if (Request::filled('password')) {
+                $user->password = Hash::make($request->input('password'));
+            }
         }
 
         return view('user.edit', compact('user'));

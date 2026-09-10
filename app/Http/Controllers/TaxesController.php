@@ -46,6 +46,7 @@ class TaxesController extends Controller
         $request->taxrate = Request::get('taxrate');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 

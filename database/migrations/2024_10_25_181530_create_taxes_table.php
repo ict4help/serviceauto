@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('taxname', 10);
             $table->decimal('taxrate', 4,2);
             $table->string('status', 8);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by');
             $table->timestamps();
         });
     }

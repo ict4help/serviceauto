@@ -16,16 +16,16 @@ return new class extends Migration
             $table->string('name', 100);
             $table->string('code', 45);
             $table->string('serial', 45);            
-            $table->string('vendor_id', 4);
-            $table->string('location_id', 4);
-            $table->string('unitmeasure_id', 4);
+            $table->unsignedInteger('vendor_id');
+            $table->unsignedInteger('location_id');
+            $table->unsignedInteger('unitmeasure_id');
             $table->decimal('price', 10, 2);
             $table->decimal('tax_id', 5, 2);
-            $table->string('qty', 10);
-            $table->decimal('stock_alert', 10, 2)->nullable();
+            $table->unsignedInteger('qty');
+            $table->unsignedInteger('stock_alert');
             $table->string('status', 8);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by');
             $table->timestamps();
         });
     }

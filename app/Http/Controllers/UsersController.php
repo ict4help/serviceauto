@@ -86,6 +86,7 @@ class UsersController extends Controller
             'bank_account' => Request::get('bank_account'),
             'website' => Request::get('website'),
             'created_by' => Auth::user()->id,
+            'updated_by' => Auth::user()->id,
         ]);
 
         return redirect()->route('user.index')->with('success', __('general.Record_Saved'));

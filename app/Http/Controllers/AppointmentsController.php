@@ -50,19 +50,6 @@ class AppointmentsController extends Controller
             $appointments = Appointment::where('client_id', $userid)->with(['clientName', 'vehicleName', 'mechanicName'])->get();
         }else{
             $appointments = '';
-        }
-
-        /*$events = $appointments->map(function ($appointment) {
-            return [
-                'id'    => $appointment->id,
-                'title' => optional($appointment->clientName)->name . ' - ' . optional($appointment->vehicleName)->model,
-                'start' => $appointment->appointment_date . 'T' . $appointment->appointment_time,
-                'end'   => $appointment->appointment_date . 'T' . ($appointment->appointment_time_end ?? $appointment->appointment_time),
-                'allDay' => false,
-                'color'       => '#' . substr(md5($appointment->client_id), 0, 6),
-                // 'color'  => stringToColor($appointment->mechanic_id), // Or $appointment->client_id
-            ];
-        });*/
 
         // Determine Text Color Based on Background Brightness
         $events = $appointments->map(function ($appointment) {

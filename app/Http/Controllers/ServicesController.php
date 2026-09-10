@@ -55,15 +55,6 @@ class ServicesController extends Controller
     {
         //
         $appointments = Appointment::where('status', 'Active')->orderBy('id', 'desc')->get();
-        /*if (Auth::user()->isAdmin() OR Auth::user()->isOffice()) {
-            $appointments = Appointment::orderBy('id', 'desc')->get();
-        }elseif (Auth::user()->isMechanic()) {
-            $appointments = Appointment::with('mechanicName.userName')->whereHas('mechanicName.userName', function ($query) {$query->where('id', Auth::id());})->orderBy('id', 'desc')->get(); // appointmentID is the relationship from Service to Appointment and mechanicName is the relationship from Appointment to Mechanic. At the end we get all records from Appintments based on mechanic ID adn auth user ID
-        }elseif (Auth::user()->isClient()) { // Make sure to eager-load to avoid N+1 performance issues queries we use with('appointmentID.clientName.userName')
-            $appointments = Appointment::with('clientName.userName')->whereHas('clientName.userName', function ($query) {$query->where('id', Auth::id());})->get(); // appointmentID is the relationship from Service to Appointment and clientName is the relationship from Appointment to Client. At the end we get all records from Appintments based on client ID adn auth user ID
-        }else{
-            $appointments = '';
-        }*/
 
         return view('service.create', compact('appointments'));
     }

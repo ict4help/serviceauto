@@ -45,6 +45,7 @@ class UnitMeasuresController extends Controller
         $request->name = Request::get('name'); 
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
+         $request->updated_by = Auth::user()->id;
 
         $request->save();
 

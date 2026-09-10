@@ -68,7 +68,7 @@
 
 				            <div class="col-sm-12 mb-4">
 		                        <label class="input-group mb-1" for="appointmentNote">{{ __('general.Notes') }}</label>
-		                        <textarea type="textarea" name="note" maxlength="1000" id="appointmentNote" class="form-control" aria-label="appointmentNote" rows="7"></textarea>
+		                        <textarea type="textarea" name="note" maxlength="1000" id="appointmentNote" class="form-control" aria-label="appointmentNote" rows="7" required></textarea>
 		                    </div>
 				        </div>
 				    </div>

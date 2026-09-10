@@ -60,7 +60,7 @@
 
             <div class="col-sm-6 col-md-2 mb-4">
                 <label class="input-group mb-1" for="qtyItem">{{ __('general.QTY') }}</label>
-                <input type="number" step="any" min="0" name="qty" value="{{$item->qty}}" id="qtyItem" class="form-control" aria-label="qtyItem" required>
+                <input type="number" min="0" name="qty" value="{{$item->qty}}" id="qtyItem" class="form-control" aria-label="qtyItem" required>
             </div>
 
             <div class="col-sm-6 col-md-6 mb-4">
@@ -87,7 +87,7 @@
 
             <div class="col-sm-6 col-md-2 mb-4">
                 <label class="input-group mb-1" for="stockAlert">{{ __('general.Stock_Alert') }}</label>
-                <input type="number" step="any" min="0" name="stock_alert" value="{{$item->stock_alert}}" id="stockAlert" class="form-control" aria-label="stockAlert">
+                <input type="number" min="0" name="stock_alert" value="{{$item->stock_alert}}" id="stockAlert" class="form-control" aria-label="stockAlert" required>
             </div>
 
             <div class="col-sm-6 col-md-2 mb-4">

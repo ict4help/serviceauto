@@ -34,8 +34,8 @@ return new class extends Migration
             $table->string('bank_name', 45)->nullable();
             $table->string('bank_account', 45)->nullable();
             $table->string('website', 150)->nullable();
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by');
             $table->timestamps();
         });
 

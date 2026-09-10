@@ -22,12 +22,12 @@ class ItemsController extends Controller
      */
     public function index()
     {
-        $items = Item::where('status', 'Active')->orderBy('id', 'desc')->get();
-        $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
-        $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-        $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 2')->whereRaw('qty - stock_alert <= 3');})->orderBy('id', 'asc')->count();
-        $items_Alert  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 0')->whereRaw('qty - stock_alert <= 1');})->orderBy('id', 'asc')->count();
-        // $items_Alert  = Item::where('status', 'Active')->whereRaw('qty < stock_alert')->orderBy('id', 'asc')->count(); //works too
+        $items = Item::where('status', 'Active')->orderByDesc('id')->get();
+
+        $items_Active = Item::where('status', 'Active')->count();
+        $items_Inactive = Item::where('status', 'Inactive')->count();
+        $items_Warning = Item::where('status', 'Active')->whereRaw('qty - stock_alert BETWEEN 2 AND 3')->count();
+        $items_Alert = Item::where('status', 'Active')->whereRaw('qty - stock_alert BETWEEN 0 AND 1')->count();
 
         $iconview = DB::table('icons')->value('icon_view');
         $iconedit = DB::table('icons')->value('icon_edit');
@@ -72,6 +72,7 @@ class ItemsController extends Controller
         $request->stock_alert = Request::get('stock_alert');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 
@@ -172,51 +173,32 @@ class ItemsController extends Controller
      */
     public function indexSelection(Request $request)
     {
-        //
-        $items_Selection = Request::get('selection'); // This gets the value of 'selection' from the form submission
-        // Check if the selection is set to "Warning"
-        if ($items_Selection === __('general.Warning')) {
-            // Adjust the query based on the 'selection' condition
-            $items = Item::where(function ($query) {$query->whereRaw('qty - stock_alert >= 2')->whereRaw('qty - stock_alert <= 3');})->get();
-            $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
-            $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-            $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 2')->whereRaw('qty - stock_alert <= 3');})->orderBy('id', 'asc')->count();
-            $items_Alert  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 0')->whereRaw('qty - stock_alert <= 1');})->orderBy('id', 'asc')->count();
-            // $items_Alert  = Item::where('status', 'Active')->whereRaw('qty < stock_alert')->orderBy('id', 'asc')->count(); //works too
-            $iconview = DB::table('icons')->value('icon_view');
-            $iconedit = DB::table('icons')->value('icon_edit');
-            $icondelete = DB::table('icons')->value('icon_delete');
+        $selection = Request::get('selection');
 
-            return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
-        }elseif ($items_Selection === __('general.Alert')) {
-            // Adjust the query based on the 'selection' condition
-            $items = Item::where(function ($query) {$query->whereRaw('qty - stock_alert >= 0')->whereRaw('qty - stock_alert <= 1');})->get();
-            $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
-            $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-            $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 2')->whereRaw('qty - stock_alert <= 3');})->orderBy('id', 'asc')->count();
-            $items_Alert  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 0')->whereRaw('qty - stock_alert <= 1');})->orderBy('id', 'asc')->count();
-            // $items_Alert  = Item::where('status', 'Active')->whereRaw('qty < stock_alert')->orderBy('id', 'asc')->count(); //works too
+        $items = Item::query();
 
-            $iconview = DB::table('icons')->value('icon_view');
-            $iconedit = DB::table('icons')->value('icon_edit');
-            $icondelete = DB::table('icons')->value('icon_delete');
-
-            return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
-        }else{
-            $items = Item::where('status', $items_Selection)->orderBy('id', 'desc')->get();
-            $items_Active  = Item::where('status', 'Active')->orderBy('id', 'asc')->count();
-            $items_Inactive  = Item::where('status', 'Inactive')->orderBy('id', 'asc')->count();
-            $items_Warning  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 2')->whereRaw('qty - stock_alert <= 3');})->orderBy('id', 'asc')->count();
-            $items_Alert  = Item::where('status', 'Active')->where(function($query) {$query->whereRaw('qty - stock_alert >= 0')->whereRaw('qty - stock_alert <= 1');})->orderBy('id', 'asc')->count();
-            // $items_Alert  = Item::where('status', 'Active')->whereRaw('qty < stock_alert')->orderBy('id', 'asc')->count(); //works too
-
-            $iconview = DB::table('icons')->value('icon_view');
-            $iconedit = DB::table('icons')->value('icon_edit');
-            $icondelete = DB::table('icons')->value('icon_delete');
-
-            return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
+        if ($selection === __('general.Warning')) {
+            $items->whereRaw('qty - stock_alert BETWEEN 2 AND 3');
+        } elseif ($selection === __('general.Alert')) {
+            $items->whereRaw('qty - stock_alert BETWEEN 0 AND 1');
+        } else {
+            $items->where('status', $selection)->orderByDesc('id');
         }
 
+        $items_Active = (clone $items)->where('status', 'Active')->count();
+        $items_Inactive = (clone $items)->where('status', 'Inactive')->count();
+        $items_Warning = (clone $items)->where('status', 'Active')->whereRaw('qty - stock_alert BETWEEN 2 AND 3')->count();
+        $items_Alert = (clone $items)->where('status', 'Active')->whereRaw('qty - stock_alert BETWEEN 0 AND 1')->count();
+
+        $items = $items->get();
+
+        $icons = DB::table('icons')->first(['icon_view', 'icon_edit', 'icon_delete']);
+
+        $iconview = $icons->icon_view;
+        $iconedit = $icons->icon_edit;
+        $icondelete = $icons->icon_delete;
+
+        return view('item.index', compact('items', 'items_Active', 'items_Inactive', 'items_Warning', 'items_Alert', 'iconview', 'iconedit', 'icondelete'));
     }
 
     /**

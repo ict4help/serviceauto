@@ -13,20 +13,20 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
-            $table->string('company_id', 4);
-            $table->string('client_id', 4);
-            $table->string('service_id', 4);
+            $table->unsignedInteger('company_id');
+            $table->unsignedInteger('client_id');
+            $table->unsignedInteger('service_id');
             $table->string('invoice_number', 10)->unique();
             $table->string('status', 15);
             $table->decimal('paid', 15, 2);
             $table->decimal('total', 15, 2);
             $table->string('invoicedate', 19);
             $table->string('duedate', 19);
-            $table->string('typecode', 4);
-            $table->string('descriptioncode', 4);
+            $table->unsignedInteger('typecode');
+            $table->unsignedInteger('descriptioncode');
             $table->text('note');
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by');
             $table->timestamps();
         });
     }

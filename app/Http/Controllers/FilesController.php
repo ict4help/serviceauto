@@ -9,7 +9,7 @@ class FilesController extends Controller
     //
     public static function getLogo($filename) {
 
-        $path = './public/myfiles/uploads/logo/' .$filename;
+        $path = './myfiles/uploads/logo/' .$filename;
         //dd($path);
 
         if (!file_exists($path)) {
@@ -24,7 +24,7 @@ class FilesController extends Controller
 
     public static function getIcon($filename) {
 
-        $path = './public/myfiles/uploads/icons/' .$filename;
+        $path = './myfiles/uploads/icons/' .$filename;
         //dd($path);
 
         if (!file_exists($path)) {

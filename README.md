@@ -1,5 +1,22 @@
 # serviceauto
+Service Auto
+
 Manage appointments, vehicles, services, expenses and monitor them in real time with our intuitive application.
+Build on Laravel 12 Framework, PHP 8.2.26 and MySQL 9.1.0
+Credentials to log in - admin@admin.com/admin123456 (Passwords must be changed after installation).
+Full Source Code Included
+
+Demo: https://serviceautodemo.allinsidemarket.eu
+
+HelpDesk: https://helpdesk.allinsidemarket.eu
+
+
+IMPORTANT: Please check the DEMO of the application before you get it. Download is free, but support and updates are paid.
+
+<p>Please check our video on <a href="https://www.youtube.com/watch?v=qePa0kbCxnI" target="_blank">SERVICEAUTO</a></p>
+<p>Check the demo on <a href="https://serviceautodemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
+<p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
+<p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://www.buymeacoffee.com/allinside" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
